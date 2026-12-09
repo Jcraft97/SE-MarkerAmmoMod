@@ -16,16 +16,7 @@ namespace Jcraft97.MarkerAmmo
         public int HighlightDurationSeconds { get; set; } = 20;
         public int HighlightPulseTimeInFrames { get; set; } = 0;
         public int HighlightThickness { get; set; } = 10;
-        public byte HighlightColorRed { get; set; } = 255;
-        public byte HighlightColorGreen { get; set; } = 0;
-        public byte HighlightColorBlue { get; set; } = 0;
-        public byte HighlightColorAlpha { get; set; } = 255;
-
-        [System.Xml.Serialization.XmlIgnore]
-        public Color HighlightColor
-        {
-            get { return new Color(HighlightColorRed, HighlightColorGreen, HighlightColorBlue, HighlightColorAlpha); }
-        }
+        public Color HighlightColor { get; set; } = Color.Red;
     }
 
     // must be lower priority number than MyHighlightSystem

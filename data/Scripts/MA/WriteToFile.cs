@@ -1,6 +1,6 @@
 using System;
 using Sandbox.ModAPI;
-using Sandbox.Game;
+using VRageMath;
 
 namespace Jcraft97.MarkerAmmo
 {
@@ -20,10 +20,6 @@ namespace Jcraft97.MarkerAmmo
                 s.HighlightPulseTimeInFrames = 0;
             if (s.HighlightThickness <= 0)
                 s.HighlightThickness = 10;
-            if (s.HighlightColorRed == 0 && s.HighlightColorGreen == 0 &&
-                s.HighlightColorBlue == 0 && s.HighlightColorAlpha == 0)
-                s.HighlightColorAlpha = 255;
-
             return s;
         }
 
