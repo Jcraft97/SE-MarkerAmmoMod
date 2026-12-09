@@ -1,5 +1,6 @@
 using System;
 using Sandbox.ModAPI;
+using VRage.Utils;
 using VRageMath;
 
 namespace Jcraft97.MarkerAmmo
@@ -20,7 +21,35 @@ namespace Jcraft97.MarkerAmmo
                 s.HighlightPulseTimeInFrames = 0;
             if (s.HighlightThickness <= 0)
                 s.HighlightThickness = 10;
+            Color parsedColor;
+            if (!TryParseColor(s.HighlightColorName, out parsedColor))
+            {
+                MyLog.Default.WriteLineAndConsole(
+                    "Marker Ammo: invalid HighlightColorName in settings.xml; using Red.");
+                s.HighlightColorName = "Red";
+            }
+
             return s;
+        }
+
+        public static Color ParseColor(string name)
+        {
+            Color color;
+            return TryParseColor(name, out color) ? color : Color.Red;
+        }
+
+        private static bool TryParseColor(string name, out Color color)
+        {
+            color = Color.Red;
+            if (string.IsNullOrWhiteSpace(name))
+                return false;
+
+            System.Drawing.Color namedColor = System.Drawing.Color.FromName(name.Trim());
+            if (!namedColor.IsKnownColor)
+                return false;
+
+            color = new Color(namedColor.R, namedColor.G, namedColor.B, namedColor.A);
+            return true;
         }
 
         public static void Save(MarkerAmmoSettings settings)
