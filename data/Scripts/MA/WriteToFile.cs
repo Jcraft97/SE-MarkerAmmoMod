@@ -4,21 +4,35 @@ using Sandbox.Game;
 
 namespace Jcraft97.MarkerAmmo
 {
-    public class Settings
+    public class Write
     {
-        public static Settings Load()
+        public static MarkerAmmoSettings Load()
         {
-            Settings s = Utilities.DeserializeFromWorldStorage<Settings>("settings.xml", typeof(Settings));
-            if (s == null) return new Settings();
+            MarkerAmmoSettings s = Utilities.DeserializeFromWorldStorage<MarkerAmmoSettings>("settings.xml", typeof(MarkerAmmoSettings));
+            if (s == null)
+                s = new MarkerAmmoSettings();
+
+            if (string.IsNullOrWhiteSpace(s.AmmoSubtype))
+                s.AmmoSubtype = "MA_MarkerAmmo";
+            if (s.HighlightDurationSeconds <= 0)
+                s.HighlightDurationSeconds = 20;
+            if (s.HighlightPulseTimeInFrames < 0)
+                s.HighlightPulseTimeInFrames = 0;
+            if (s.HighlightThickness <= 0)
+                s.HighlightThickness = 10;
+            if (s.HighlightColorRed == 0 && s.HighlightColorGreen == 0 &&
+                s.HighlightColorBlue == 0 && s.HighlightColorAlpha == 0)
+                s.HighlightColorAlpha = 255;
 
             return s;
         }
 
-        public void Save()
+        public static void Save(MarkerAmmoSettings settings)
         {
-            if (!MyAPIGateway.Session.IsServer) return;
+            if (MyAPIGateway.Session == null || !MyAPIGateway.Session.IsServer) return;
+            if (settings == null) return;
 
-            Utilities.SerializeToWorldStorage("settings.xml", typeof(Settings), this);
+            Utilities.SerializeToWorldStorage("settings.xml", typeof(MarkerAmmoSettings), settings);
         }
     }
 
@@ -31,9 +45,8 @@ namespace Jcraft97.MarkerAmmo
                 if (MyAPIGateway.Utilities.FileExistsInWorldStorage(filename, type))
                     MyAPIGateway.Utilities.DeleteFileInWorldStorage(filename, type);
 
-                else
-                    using (var writer = MyAPIGateway.Utilities.WriteFileInWorldStorage(filename, type))
-                        writer.Write(MyAPIGateway.Utilities.SerializeToXML(data));
+                using (var writer = MyAPIGateway.Utilities.WriteFileInWorldStorage(filename, type))
+                    writer.Write(MyAPIGateway.Utilities.SerializeToXML(data));
 
             }
             catch (Exception)

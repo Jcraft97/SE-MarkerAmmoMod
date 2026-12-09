@@ -12,11 +12,20 @@ namespace Jcraft97.MarkerAmmo
 {
     public class MarkerAmmoSettings
     {
-        public const string AmmoSubtype = "MA_MarkerAmmo";
-        public const int HighlightDurationSeconds = 20;
-        public const int HighlightPulseTimeInFrames = 0;
-        public const int HighlightThickness = 10;
-        public static readonly Color HighlightColor = Color.Red;
+        public string AmmoSubtype { get; set; } = "MA_MarkerAmmo";
+        public int HighlightDurationSeconds { get; set; } = 20;
+        public int HighlightPulseTimeInFrames { get; set; } = 0;
+        public int HighlightThickness { get; set; } = 10;
+        public byte HighlightColorRed { get; set; } = 255;
+        public byte HighlightColorGreen { get; set; } = 0;
+        public byte HighlightColorBlue { get; set; } = 0;
+        public byte HighlightColorAlpha { get; set; } = 255;
+
+        [System.Xml.Serialization.XmlIgnore]
+        public Color HighlightColor
+        {
+            get { return new Color(HighlightColorRed, HighlightColorGreen, HighlightColorBlue, HighlightColorAlpha); }
+        }
     }
 
     // must be lower priority number than MyHighlightSystem
@@ -32,9 +41,12 @@ namespace Jcraft97.MarkerAmmo
         private readonly List<string> _expiredEntityNames = new List<string>();
         private HitInterceptor _projectileHitInterceptor;
         private IMyProjectiles _projectiles;
+        private MarkerAmmoSettings _settings;
 
         public override void BeforeStart()
         {
+            _settings = Write.Load();
+
             if (MyAPIGateway.Multiplayer == null || !MyAPIGateway.Multiplayer.IsServer)
                 return;
 
@@ -51,6 +63,9 @@ namespace Jcraft97.MarkerAmmo
 
         protected override void UnloadData()
         {
+            if (_settings != null)
+                Write.Save(_settings);
+
             if (_projectiles != null)
             {
                 _projectiles.RemoveOnHitInterceptor(_projectileHitInterceptor);
@@ -92,7 +107,7 @@ namespace Jcraft97.MarkerAmmo
             if (projectile.ProjectileAmmoDefinition == null ||
                 !string.Equals(
                     projectile.ProjectileAmmoDefinition.Id.SubtypeName.ToString(),
-                    MarkerAmmoSettings.AmmoSubtype,
+                    _settings.AmmoSubtype,
                     StringComparison.Ordinal))
                 return;
 
@@ -102,18 +117,18 @@ namespace Jcraft97.MarkerAmmo
 
             _highlightedEntityTimers[character.Name] = new HighlightTimer
             {
-                FramesRemaining = MarkerAmmoSettings.HighlightDurationSeconds * 60
+                FramesRemaining = _settings.HighlightDurationSeconds * 60
             };
             ApplyHighlight(character.Name);
         }
 
-        private static void ApplyHighlight(string entityName)
+        private void ApplyHighlight(string entityName)
         {
             MyVisualScriptLogicProvider.SetHighlightLocal(
                 entityName,
-                MarkerAmmoSettings.HighlightThickness,
-                MarkerAmmoSettings.HighlightPulseTimeInFrames,
-                MarkerAmmoSettings.HighlightColor,
+                _settings.HighlightThickness,
+                _settings.HighlightPulseTimeInFrames,
+                _settings.HighlightColor,
                 -1L);
         }
 
