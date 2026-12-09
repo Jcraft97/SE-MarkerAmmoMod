@@ -10,7 +10,7 @@ using VRageMath;
 
 namespace Jcraft97.MarkerAmmo
 {
-    internal static class MarkerAmmoSettings
+    public class MarkerAmmoSettings
     {
         public const string AmmoSubtype = "MA_MarkerAmmo";
         public const int HighlightDurationSeconds = 20;
@@ -18,7 +18,7 @@ namespace Jcraft97.MarkerAmmo
         public const int HighlightThickness = 10;
         public static readonly Color HighlightColor = Color.Red;
     }
-    
+
     // must be lower priority number than MyHighlightSystem
     [MySessionComponentDescriptor(MyUpdateOrder.AfterSimulation, -5000)]
     public sealed class MarkerAmmoHitHandler : MySessionComponentBase
@@ -82,7 +82,7 @@ namespace Jcraft97.MarkerAmmo
 
         public override MyObjectBuilder_SessionComponent GetObjectBuilder()
         // Clear highlights on unload
-        {   
+        {
             ClearTrackedHighlights();
             return null;
         }
