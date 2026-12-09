@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Blueprints>
+    <Blueprint>
+      <Id>
+        <TypeId>BlueprintDefinition</TypeId>
+        <SubtypeId>MA_MarkerAmmoMagazine</SubtypeId>
+      </Id>
+      <DisplayName>Marker Ammo</DisplayName>
+      <Icon>Textures\GUI\Icons\ammo\Rifle_Ammo.dds</Icon>
+      <Prerequisites>
+        <Item Amount="1.0" TypeId="Ingot" SubtypeId="Iron" />
+        <Item Amount="1.0" TypeId="Ingot" SubtypeId="Nickel" />
+        <Item Amount="0.15" TypeId="Ingot" SubtypeId="Magnesium" />
+        <Item Amount="1.0" TypeId="Ingot" SubtypeId="Stone" />
+      </Prerequisites>
+      <Result Amount="1" TypeId="AmmoMagazine" SubtypeId="MA_MarkerAmmoMagazine" />
+      <BaseProductionTimeInSeconds>3</BaseProductionTimeInSeconds>
+    </Blueprint>
+  </Blueprints>
+    <BlueprintClassEntries>
+    <!-- basic assembler -->
+    <Entry Class="Consumables" BlueprintSubtypeId="MA_MarkerAmmoMagazine" />
+
+    <!-- assembler (2x1x1) -->
+    <Entry Class="EliteConsumables" BlueprintSubtypeId="MA_MarkerAmmoMagazine" />
+  </BlueprintClassEntries>
+</Definitions>

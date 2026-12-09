@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Weapons>
+    <Weapon>
+      <Id>
+        <TypeId>WeaponDefinition</TypeId>
+        <SubtypeId>SemiAutoPistolGun</SubtypeId>
+      </Id>
+      <ProjectileAmmoData RateOfFire="450" ShootSoundName="WepPlayPistolShot" ShotsInBurst="1"/>
+      <AmmoMagazines>
+        <AmmoMagazine Subtype="SemiAutoPistolMagazine" />
+        <AmmoMagazine Subtype="MA_MarkerAmmoMagazine" />
+      </AmmoMagazines>
+    </Weapon>
+  </Weapons>
+</Definitions>

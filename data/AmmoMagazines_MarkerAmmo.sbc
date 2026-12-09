@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <AmmoMagazines>
+    <AmmoMagazine>
+      <Id>
+        <TypeId>AmmoMagazine</TypeId>
+        <SubtypeId>MA_MarkerAmmoMagazine</SubtypeId>
+      </Id>
+      <DisplayName>Marker Ammo</DisplayName>
+      <Icon>Textures\GUI\Icons\ammo\FlareGun_Ammo.dds</Icon>
+      <Size>
+        <X>0.2</X>
+        <Y>0.05</Y>
+        <Z>0.02</Z>
+      </Size>
+      <Mass>0.5</Mass>
+      <Volume>0.5</Volume>
+      <Model>Models\Weapons\Pistol_FlareGun_Magazine.mwm</Model>
+      <PhysicalMaterial>Ammo</PhysicalMaterial>
+      <Capacity>1</Capacity>
+      <AmmoDefinitionId Subtype="MA_MarkerAmmo" />
+      <DepositAllEnabled>false</DepositAllEnabled>
+    </AmmoMagazine>
+  </AmmoMagazines>
+</Definitions>

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Ammos>
+    <Ammo xsi:type="MyObjectBuilder_ProjectileAmmoDefinition">
+      <Id>
+        <TypeId>AmmoDefinition</TypeId>
+        <SubtypeId>MA_MarkerAmmo</SubtypeId>
+      </Id>
+      <BasicProperties>
+        <DesiredSpeed>160</DesiredSpeed>
+        <SpeedVariance>0</SpeedVariance>
+        <MaxTrajectory>480</MaxTrajectory>
+        <BackkickForce>0.5</BackkickForce>
+        <PhysicalMaterial>RifleBullet</PhysicalMaterial>
+        <ExplosiveDamageMultiplier>0.13</ExplosiveDamageMultiplier>
+        <DeathMessage>CauseOfDeath_LightWeapons</DeathMessage>
+      </BasicProperties>
+      <ProjectileProperties>
+        <ProjectileTrailColor x="1.0" y="0.0" z="0.0" />
+        <ProjectileTrailScale>0.06</ProjectileTrailScale>
+        <ProjectileTrailProbability>1</ProjectileTrailProbability>
+        <ProjectileHitImpulse>1</ProjectileHitImpulse>
+        <ProjectileMassDamage>10</ProjectileMassDamage>
+        <ProjectileHealthDamage>40</ProjectileHealthDamage>
+      </ProjectileProperties>
+    </Ammo>
+  </Ammos>
+</Definitions>
