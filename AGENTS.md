@@ -13,8 +13,8 @@ There are two main file types you can mod in SE 1. C# scripts and .SBC XML files
 Roughly speaking, the C# scripts are the “brains” of the mod, while the SBC files are the “data” that the brains operate on.
 
 ### C#
-- `data/Scripts/MA/MarkerAmmoHitHandler.cs` registers a projectile hit interceptor in supported local and multiplayer sessions, identifies `MA_MarkerAmmo` hits, and applies/removes local character highlights.
-- `data/Scripts/MA/MarkerAmmoHitHandler.cs` updates the in-game color control and passes its selected color to hit highlights.
+- `data/Scripts/MA/HitHandler.cs` registers a projectile hit interceptor in supported local and multiplayer sessions, identifies `MA_MarkerAmmo` hits, and distributes reliable secure highlight updates so all online players see only the hit character outlined.
+- `data/Scripts/MA/HitHandler.cs` updates the in-game color control and passes its selected color to hit highlights.
 - `data/Scripts/MA/MarkerAmmoColorPicker.cs` draws five screen-space color swatches while the semi-auto pistol is held, marks the selected swatch with a slightly larger box, cycles presets with the scroll wheel, and uses the vanilla HUD background tint and opacity adjustment.
 - `data/Scripts/MA/WriteToFile.cs` loads and saves world-level `settings.xml` and validates settings.
 ### SBC
@@ -30,9 +30,9 @@ Roughly speaking, the C# scripts are the “brains” of the mod, while the SBC 
 
 - The session component runs after simulation with descriptor priority `-5000`, before the highlight system it relies on.
 - Hit handling runs in local worlds and multiplayer sessions when the session is server-authoritative and the projectile API is available. It exits when the multiplayer or projectile API is unavailable.
-- A hit is accepted only when the projectile ammo subtype equals `MarkerAmmoSettings.AmmoSubtype` and the hit entity is a player-controlled character.
+- A hit is accepted only when the projectile ammo subtype equals `MarkerAmmoSettings.AmmoSubtype` and the hit entity is a player-controlled character. The server distributes reliable secure highlight messages; each client applies the local highlight to that specific character. Do not use `SetHighlightForAll`: its per-player acceptance bookkeeping can throw a `KeyNotFoundException` for these server-side hit requests.
 - Highlights are tracked by character name and expire after 60 frames per configured highlight duration second.
-- Highlights are cleared from tracked entities when the session component unloads or the world ends.
+- Highlights are cleared from tracked entities for all online players when their timer expires, the session component unloads, or the world ends.
 - The color indicator is available in server-authoritative sessions while the semi-auto pistol is held. Scrolling changes the color picker’s runtime color, which is passed directly to subsequent hit highlights; it resets to red when the world is reloaded. Its panel contains five swatches and uses the `(41, 54, 62)` HUD tint, scaling RGB with `IMySession.Config.HUDBkOpacity`.
 - The ammo subtype setting is the connection between runtime hit detection and the SBC ammo definition. Change both together if renaming it.
 

@@ -2,7 +2,9 @@
 
 Marker Ammo is a Space Engineers 1 mod that highlights players by a custom marker projectile. It's main purpose is for revealing a players location to other players. The hit handler should work in multiplayer, however I can't test this myself.
 
-This mod adds a custom ammo called "Marker Ammo", this ammo only works with the semi-auto(basic) pistol. When a player is hit with the ammo, that player will get a glowing outline that is visible to all players. The glowing affect will timeout after a set amount of seconds in the config file.
+This mod adds a custom ammo called "Marker Ammo", this ammo only works with the semi-auto(basic) pistol. When a player is hit with the ammo, that hit player gets a glowing outline visible to all players. The glowing affect will timeout after a set amount of seconds in the config file.
+
+The server distributes highlight updates with reliable secure messages, and each client applies the local outline to the hit character. This avoids a `KeyNotFoundException` in Space Engineers' `SetHighlightForAll` bookkeeping.
 
 ## Configuration
 
