@@ -38,18 +38,25 @@ namespace Jcraft97.MarkerAmmo
             return TryParseColor(name, out color) ? color : Color.Red;
         }
 
-        private static bool TryParseColor(string name, out Color color)
+        public static bool TryParseColor(string text, out Color color) //Digi's fix
         {
-            color = Color.Red;
-            if (string.IsNullOrWhiteSpace(name))
+            MyLog.Default.WriteLineAndConsole("Marker Ammo: Color from file:" + text);//log before spilt
+            color = default(Color);
+            string[] split = text.Split(',');
+            if(split.Length != 3 && split.Length != 4)
                 return false;
 
-            System.Drawing.Color namedColor = System.Drawing.Color.FromName(name.Trim());
-            if (!namedColor.IsKnownColor)
-                return false;
-
-            color = new Color(namedColor.R, namedColor.G, namedColor.B, namedColor.A);
-            return true;
+            byte r, g, b, a = 255;
+            if(byte.TryParse(split[0], out r)
+            && byte.TryParse(split[1], out g)
+            && byte.TryParse(split[2], out b)
+            && (split.Length == 3 || byte.TryParse(split[3], out a)))
+            {
+                color = new Color(r, g, b, a);
+                MyLog.Default.WriteLineAndConsole(text);//log after spilt?
+                return true;
+            }
+            return false;
         }
 
         public static void Save(MarkerAmmoSettings settings)
