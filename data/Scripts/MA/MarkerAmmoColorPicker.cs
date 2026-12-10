@@ -9,23 +9,21 @@ namespace Jcraft97.MarkerAmmo
     {
         private struct ColorOption
         {
-            public readonly string Value;
             public readonly Color Color;
 
-            public ColorOption(string value, Color color)
+            public ColorOption(Color color)
             {
-                Value = value;
                 Color = color;
             }
         }
 
         private static readonly ColorOption[] ColorOptions =
         {
-            new ColorOption("255,0,0", new Color(255, 0, 0)),
-            new ColorOption("255,128,0", new Color(255, 128, 0)),
-            new ColorOption("255,255,0", new Color(255, 255, 0)),
-            new ColorOption("0,255,0", new Color(0, 255, 0)),
-            new ColorOption("0,0,255", new Color(0, 0, 255))
+            new ColorOption(new Color(255, 0, 0)),
+            new ColorOption(new Color(255, 128, 0)),
+            new ColorOption(new Color(255, 255, 0)),
+            new ColorOption(new Color(0, 255, 0)),
+            new ColorOption(new Color(0, 0, 255))
         };
 
         private const float PanelPositionLeft = 0.84f;
@@ -37,16 +35,17 @@ namespace Jcraft97.MarkerAmmo
         private const float SwatchGap = 0.004f;
         private const float SelectionPadding = 0.001f;
 
-        private readonly MarkerAmmoSettings _settings;
         private VRage.ModAPI.IMyEntity _equippedTool;
         private bool _isPistolEquipped;
         private bool _isVisible;
         private int _selection;
 
-        public MarkerAmmoColorPicker(MarkerAmmoSettings settings)
+        public Color SelectedColor { get; private set; }
+
+        public MarkerAmmoColorPicker()
         {
-            _settings = settings;
-            _selection = FindColorOption(Write.ParseColor(settings.HighlightColorName));
+            _selection = 0;
+            SelectedColor = ColorOptions[_selection].Color;
         }
 
         public void Update()
@@ -139,8 +138,7 @@ namespace Jcraft97.MarkerAmmo
         private void SelectColor(int index)
         {
             _selection = index;
-            _settings.HighlightColorName = ColorOptions[index].Value;
-            Write.Save(_settings);
+            SelectedColor = ColorOptions[index].Color;
         }
     }
 }

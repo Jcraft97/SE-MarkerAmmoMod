@@ -15,7 +15,6 @@ namespace Jcraft97.MarkerAmmo
         public int HighlightDurationSeconds { get; set; } = 20;
         public int HighlightPulseTimeInFrames { get; set; } = 0;
         public int HighlightThickness { get; set; } = 10;
-        public string HighlightColorName { get; set; } = "255,0,0";
     }
 
     // must be lower priority number than MyHighlightSystem
@@ -37,7 +36,7 @@ namespace Jcraft97.MarkerAmmo
         public override void BeforeStart()
         {
             _settings = Write.Load();
-            _colorPicker = new MarkerAmmoColorPicker(_settings);
+            _colorPicker = new MarkerAmmoColorPicker();
             if (MyAPIGateway.Multiplayer == null || !MyAPIGateway.Multiplayer.IsServer)
                 return;
 
@@ -126,7 +125,7 @@ namespace Jcraft97.MarkerAmmo
                 entityName,
                 _settings.HighlightThickness,
                 _settings.HighlightPulseTimeInFrames,
-                Write.ParseColor(_settings.HighlightColorName),
+                _colorPicker.SelectedColor,
                 -1L);
         }
 
