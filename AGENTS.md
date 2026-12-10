@@ -14,7 +14,8 @@ Roughly speaking, the C# scripts are the “brains” of the mod, while the SBC 
 
 ### C#
 - `data/Scripts/MA/MarkerAmmoHitHandler.cs` registers a projectile hit interceptor in supported local and multiplayer sessions, identifies `MA_MarkerAmmo` hits, and applies/removes local character highlights.
-- `data/Scripts/MA/MarkerAmmoHitHandler.cs` also draws a draft screen-space highlight color picker using `MyScreenSpace`; F6 opens it, and applying a preset updates the world setting.
+- `data/Scripts/MA/MarkerAmmoHitHandler.cs` updates the in-game color picker and applies its selected setting to hit highlights.
+- `data/Scripts/MA/MarkerAmmoColorPicker.cs` draws and handles the draft screen-space color picker using `MyScreenSpace`; F6 opens it and applying a preset updates the world setting.
 - `data/Scripts/MA/WriteToFile.cs` loads and saves world-level `settings.xml`, validates settings, and parses highlight colors.
 ### SBC
 - `data/Ammos_MarkerAmmo.sbc` defines the `MA_MarkerAmmo` projectile.
