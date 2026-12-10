@@ -13,7 +13,7 @@ There are two main file types you can mod in SE 1. C# scripts and .SBC XML files
 Roughly speaking, the C# scripts are the “brains” of the mod, while the SBC files are the “data” that the brains operate on.
 
 ### C#
-- `data/Scripts/MA/MarkerAmmoHitHandler.cs` registers a projectile hit interceptor on the server, identifies `MA_MarkerAmmo` hits, and applies/removes local character highlights.
+- `data/Scripts/MA/MarkerAmmoHitHandler.cs` registers a projectile hit interceptor in supported local and multiplayer sessions, identifies `MA_MarkerAmmo` hits, and applies/removes local character highlights.
 - `data/Scripts/MA/WriteToFile.cs` loads and saves world-level `settings.xml`, validates settings, and parses highlight colors.
 ### SBC
 - `data/Ammos_MarkerAmmo.sbc` defines the `MA_MarkerAmmo` projectile.
@@ -27,7 +27,7 @@ Roughly speaking, the C# scripts are the “brains” of the mod, while the SBC 
 ## Runtime behavior
 
 - The session component runs after simulation with descriptor priority `-5000`, before the highlight system it relies on.
-- Hit handling runs only on a multiplayer server. It exits when no projectile API or multiplayer server is available.
+- Hit handling runs in local worlds and multiplayer sessions when the session is server-authoritative and the projectile API is available. It exits when the multiplayer or projectile API is unavailable.
 - A hit is accepted only when the projectile ammo subtype equals `MarkerAmmoSettings.AmmoSubtype` and the hit entity is a player-controlled character.
 - Highlights are tracked by character name and expire after 60 frames per configured highlight duration second.
 - Highlights are cleared from tracked entities when the session component unloads or the world ends.
@@ -43,7 +43,7 @@ Roughly speaking, the C# scripts are the “brains” of the mod, while the SBC 
 - `HighlightThickness`: highlight width. Default: `10`; non-positive values fall back to `10`.
 - `HighlightColorName`: decimal RGB or RGBA color, for example `255,0,0` or `255,0,0,255`. Default: `Red`; invalid values fall back to red.
 
-Keep custom settings in world storage rather than adding them to the repository. The save helper writes settings only when the current session is a server session.
+Keep custom settings in world storage rather than adding them to the repository. The save helper writes settings only when the current session reports itself as server-authoritative.
 
 ## Repository layout
 
@@ -106,9 +106,9 @@ The Space Engineers modding environment rejects direct access to `MySessionCompo
 
 To build the C# project from the repository root, run `dotnet build`. The Space Engineers assembly references in the project use the default Steam installation path and must be adjusted if the game is installed elsewhere.
 
-### 3. Preserve the server-only hit interceptor
+### 3. Preserve the server-authoritative hit interceptor
 
-Projectile hit handling must remain behind the multiplayer server check. The mod may inspect hit entities and apply highlights only through the available public API.
+Projectile hit handling must remain behind the multiplayer/server-authority check. The check still permits local worlds that report themselves as server-authoritative. The mod may inspect hit entities and apply highlights only through the available public API.
 
 ### 4. Keep SBC identifiers synchronized
 

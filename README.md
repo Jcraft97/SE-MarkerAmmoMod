@@ -6,7 +6,7 @@ Marker Ammo is a Space Engineers 1 mod that highlights player-controlled charact
 
 - Adds a craftable Marker Ammo magazine to the semi-auto pistol.
 - Adds the `MA_MarkerAmmo` projectile definition.
-- Highlights hit players only on supported multiplayer server sessions.
+- Highlights hit player-controlled characters in supported local worlds and multiplayer sessions.
 - Automatically removes highlights after a configured duration.
 - Clears tracked highlights when the mod unloads.
 - Stores configurable highlight behavior in world-level `settings.xml`.
@@ -60,7 +60,7 @@ MarkerAmmo/
   MarkerAmmo.csproj
 ```
 
-The hit handler is server-side. Multiplayer sessions should run with mods enabled and the configured ammo available to the semi-auto pistol.
+The hit handler works in local worlds and multiplayer sessions where it has server authority. Sessions should run with mods enabled and the configured ammo available to the semi-auto pistol.
 
 ## Building
 
@@ -80,7 +80,7 @@ If SE1 is installed elsewhere, update the assembly hint paths in [MarkerAmmo.csp
 
 ## Testing
 
-Test in a multiplayer-hosted or dedicated-server world:
+Test in a local world or multiplayer-hosted/dedicated-server world:
 
 1. Enable the mod.
 2. Craft or obtain `MA_MarkerAmmoMagazine`.
