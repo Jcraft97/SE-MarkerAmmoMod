@@ -21,6 +21,8 @@ namespace Jcraft97.MarkerAmmo
     [MySessionComponentDescriptor(MyUpdateOrder.AfterSimulation, -5000)]
     public sealed class MarkerAmmoHitHandler : MySessionComponentBase
     {
+        private static readonly List<IMyPlayer> TmpPlayers = new List<IMyPlayer>();
+
         private sealed class HighlightTimer
         {
             public int FramesRemaining;
@@ -82,7 +84,7 @@ namespace Jcraft97.MarkerAmmo
 
             foreach (var entityName in _expiredEntityNames)
             {
-                MyVisualScriptLogicProvider.SetHighlightLocal(entityName, thickness: -1);
+                SetHighlightForAllExceptBots(entityName, enabled: false);
                 _highlightedEntityTimers.Remove(entityName);
             }
         }
@@ -118,13 +120,29 @@ namespace Jcraft97.MarkerAmmo
 
         private void ApplyHighlight(string entityName)
         {
-            MyVisualScriptLogicProvider.SetHighlightForAll(entityName, true, _settings.HighlightThickness, _settings.HighlightPulseTimeInFrames, _colorPicker.SelectedColor);
+            SetHighlightForAllExceptBots(entityName,true, _settings.HighlightThickness, _settings.HighlightPulseTimeInFrames, _colorPicker.SelectedColor);
+        }
+        //Digi fix <summary>Because bot presence causes SetHighlightForAll() to crash</summary>
+        private static void SetHighlightForAllExceptBots(string entityName, bool enabled = true, int thickness = 10, int pulseTimeInFrames = 120, VRageMath.Color color = default(VRageMath.Color))
+        {
+            TmpPlayers.Clear();
+            MyAPIGateway.Players.GetPlayers(TmpPlayers);
+            {
+                foreach (var p in TmpPlayers)
+                {
+                    if (p.IsBot)
+                        continue;
+
+                    MyVisualScriptLogicProvider.SetHighlight(entityName, enabled, thickness, pulseTimeInFrames, color, p.IdentityId);
+                }
+                TmpPlayers.Clear();
+            }
         }
 
         private void ClearTrackedHighlights()
         {
             foreach (var entityName in _highlightedEntityTimers.Keys)
-                MyVisualScriptLogicProvider.SetHighlightLocal(entityName, thickness: -1);
+                SetHighlightForAllExceptBots(entityName, false, -1, _settings.HighlightPulseTimeInFrames,  _colorPicker.SelectedColor);
 
             _highlightedEntityTimers.Clear();
         }
