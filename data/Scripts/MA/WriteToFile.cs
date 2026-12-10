@@ -26,7 +26,7 @@ namespace Jcraft97.MarkerAmmo
             {
                 MyLog.Default.WriteLineAndConsole(
                     "Marker Ammo: invalid HighlightColorName in settings.xml; using Red.");
-                s.HighlightColorName = "Red";
+                s.HighlightColorName = "255,0,0";
             }
 
             return s;

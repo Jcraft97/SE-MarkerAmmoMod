@@ -16,7 +16,7 @@ namespace Jcraft97.MarkerAmmo
         public int HighlightDurationSeconds { get; set; } = 20;
         public int HighlightPulseTimeInFrames { get; set; } = 0;
         public int HighlightThickness { get; set; } = 10;
-        public string HighlightColorName { get; set; } = "Red";
+        public string HighlightColorName { get; set; } = "255,0,0";
     }
 
     // must be lower priority number than MyHighlightSystem
