@@ -5,9 +5,9 @@ using VRageMath;
 
 namespace Jcraft97.MarkerAmmo
 {
-    private sealed class MarkerAmmoColorPicker
+    public sealed class MarkerAmmoColorPicker
     {
-        private struct ColorOption
+        public struct ColorOption
         {
             public readonly string Name;
             public readonly string Value;

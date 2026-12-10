@@ -31,11 +31,13 @@ namespace Jcraft97.MarkerAmmo
         private readonly List<string> _expiredEntityNames = new List<string>();
         private HitInterceptor _projectileHitInterceptor;
         private IMyProjectiles _projectiles;
+        private MarkerAmmoColorPicker _colorPicker;
         private MarkerAmmoSettings _settings;
 
         public override void BeforeStart()
         {
             _settings = Write.Load();
+            _colorPicker = new MarkerAmmoColorPicker(_settings);
             if (MyAPIGateway.Multiplayer == null || !MyAPIGateway.Multiplayer.IsServer)
                 return;
 
@@ -66,6 +68,8 @@ namespace Jcraft97.MarkerAmmo
 
         public override void UpdateAfterSimulation()
         {
+            _colorPicker.Update();
+
             if (_projectiles == null || _highlightedEntityTimers.Count == 0)
                 return;
 
@@ -82,6 +86,11 @@ namespace Jcraft97.MarkerAmmo
                 MyVisualScriptLogicProvider.SetHighlightLocal(entityName, thickness: -1);
                 _highlightedEntityTimers.Remove(entityName);
             }
+        }
+
+        public override void Draw()
+        {
+            _colorPicker.Draw();
         }
 
         public override MyObjectBuilder_SessionComponent GetObjectBuilder()
