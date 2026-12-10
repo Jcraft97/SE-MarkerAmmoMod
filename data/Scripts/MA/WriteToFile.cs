@@ -53,7 +53,6 @@ namespace Jcraft97.MarkerAmmo
             && (split.Length == 3 || byte.TryParse(split[3], out a)))
             {
                 color = new Color(r, g, b, a);
-                MyLog.Default.WriteLineAndConsole(text);//log after spilt?
                 return true;
             }
             return false;
