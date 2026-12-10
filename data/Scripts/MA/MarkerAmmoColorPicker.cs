@@ -27,16 +27,13 @@ namespace Jcraft97.MarkerAmmo
             new ColorOption("Orange", "255,128,0", new Color(255, 128, 0)),
             new ColorOption("Yellow", "255,255,0", new Color(255, 255, 0)),
             new ColorOption("Green", "0,255,0", new Color(0, 255, 0)),
-            new ColorOption("Cyan", "0,255,255", new Color(0, 255, 255)),
             new ColorOption("Blue", "0,0,255", new Color(0, 0, 255)),
-            new ColorOption("Purple", "128,0,255", new Color(128, 0, 255)),
-            new ColorOption("White", "255,255,255", new Color(255, 255, 255))
         };
 
-        private const float PanelLeft = 0.76f;
-        private const float PanelTop = 0.04f;
-        private const float PanelWidth = 0.2f;
-        private const float PanelHeight = 0.065f;
+        private const float PanelPositionLeft = 0.84f;
+        private const float PanelPositionTop = 0.85f;
+        private const float PanelWidth = 0.1f;
+        private const float PanelHeight = 0.040f;
 
         private readonly MarkerAmmoSettings _settings;
         private VRage.ModAPI.IMyEntity _equippedTool;
@@ -87,19 +84,25 @@ namespace Jcraft97.MarkerAmmo
         {
             if (!_isVisible)
                 return;
+            // Convert opacity
+            float hudBackgroundOpacity = Math.Max(0f, Math.Min(1f,
+                MyAPIGateway.Session.Config.HUDBkOpacity));
+            Color backgroundColor = new Color(41, 54, 62);
+            backgroundColor *= hudBackgroundOpacity * (hudBackgroundOpacity * 1.075f);
+            backgroundColor.A = (byte)(hudBackgroundOpacity * 255f);
 
             var square = MyStringId.GetOrCompute("Square");
-            MyScreenSpaceSprite.Draw(square, new Vector2(PanelLeft, PanelTop),
-                new Vector2(PanelWidth, PanelHeight), new Color(12, 16, 22, 220),
-                layer: MyScreenSpaceLayer.AboveHud);
-            MyScreenSpaceSprite.Draw(square, new Vector2(PanelLeft + 0.012f, PanelTop + 0.015f),
-                new Vector2(0.035f, 0.035f), _currentColor,
-                layer: MyScreenSpaceLayer.AboveHud);
+            
+            MyScreenSpaceSprite.Draw(square, new Vector2(PanelPositionLeft, PanelPositionTop), new Vector2(PanelWidth, PanelHeight),// text wraps
+            backgroundColor, MyGuiDrawAlignEnum.HORISONTAL_RIGHT_AND_VERTICAL_BOTTOM, layer: MyScreenSpaceLayer.AboveHud);// background
 
-            string colorName = _selection < 0 ? "Custom" : ColorOptions[_selection].Name;
-            MyScreenSpaceText.Draw("White", "Highlight: " + colorName + "  [Scroll]",
-                new Vector2(PanelLeft + 0.055f, PanelTop + 0.02f), 0.65f, Color.White,
-                layer: MyScreenSpaceLayer.AboveHud);
+            //MyScreenSpaceSprite.Draw(square, new Vector2(PanelPositionLeft + 0.012f, PanelPositionTop + 0.015f), new Vector2(0.035f, 0.035f),// text wraps
+            // _currentColor, MyGuiDrawAlignEnum.HORISONTAL_RIGHT_AND_VERTICAL_BOTTOM, layer: MyScreenSpaceLayer.AboveHud);// the color box
+
+            //string colorName = _selection < 0 ? "Custom" : ColorOptions[_selection].Name;
+            //MyScreenSpaceText.Draw("White", "Highlight: " + colorName + "  [Scroll]",
+            //    new Vector2(PanelPositionLeft + 0.055f, PanelPositionTop + 0.02f), 0.65f, Color.White,
+            //    layer: MyScreenSpaceLayer.AboveHud);
         }
 
         private static bool IsSemiAutoPistol(VRage.ModAPI.IMyEntity tool)

@@ -29,6 +29,4 @@ The values are validated when loaded. Invalid colors or out-of-range numeric val
 
 ## In-game color control
 
-While the semi-auto pistol is held, a small screen-space indicator shows the current highlight color. Scroll the mouse wheel to cycle through eight preset RGB colors; each change saves to the world's `HighlightColorName` setting.
-
-The indicator and scroll control are implemented in `data/Scripts/MA/MarkerAmmoColorPicker.cs`. The control is available in server-authoritative sessions and edits the existing world setting rather than adding a separate configuration file.
+While the semi-auto pistol is held, a small screen-space indicator shows the current highlight color. Scroll the mouse wheel to cycle through preset RGB colors; each change saves to the world's `HighlightColorName` setting.
