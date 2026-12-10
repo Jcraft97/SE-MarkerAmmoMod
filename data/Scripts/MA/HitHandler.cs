@@ -118,12 +118,7 @@ namespace Jcraft97.MarkerAmmo
 
         private void ApplyHighlight(string entityName)
         {
-            MyVisualScriptLogicProvider.SetHighlightLocal(
-                entityName,
-                _settings.HighlightThickness,
-                _settings.HighlightPulseTimeInFrames,
-                _colorPicker.SelectedColor,
-                -1L);
+            MyVisualScriptLogicProvider.SetHighlightForAll(entityName, true, _settings.HighlightThickness, _settings.HighlightPulseTimeInFrames, _colorPicker.SelectedColor);
         }
 
         private void ClearTrackedHighlights()
