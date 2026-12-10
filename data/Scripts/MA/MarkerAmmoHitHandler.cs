@@ -102,10 +102,7 @@ namespace Jcraft97.MarkerAmmo
         private void OnProjectileHit(ref MyProjectileInfo projectile, ref MyProjectileHitInfo hitInfo)
         {
             if (projectile.ProjectileAmmoDefinition == null ||
-                !string.Equals(
-                    projectile.ProjectileAmmoDefinition.Id.SubtypeName.ToString(),
-                    _settings.AmmoSubtype,
-                    StringComparison.Ordinal))
+                !string.Equals(projectile.ProjectileAmmoDefinition.Id.SubtypeName.ToString(), _settings.AmmoSubtype, StringComparison.Ordinal))
                 return;
 
             var character = hitInfo.HitEntity as IMyCharacter;

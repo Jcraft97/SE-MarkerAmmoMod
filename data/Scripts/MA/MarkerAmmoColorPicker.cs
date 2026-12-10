@@ -93,7 +93,7 @@ namespace Jcraft97.MarkerAmmo
             var square = MyStringId.GetOrCompute("Square");
             //background box
             MyScreenSpaceSprite.Draw(square, new Vector2(PanelPositionLeft, PanelPositionTop), new Vector2(PanelWidth, PanelHeight),
-            backgroundColor, MyGuiDrawAlignEnum.HORISONTAL_RIGHT_AND_VERTICAL_BOTTOM, layer: MyScreenSpaceLayer.AboveHud);
+            backgroundColor, MyGuiDrawAlignEnum.HORISONTAL_RIGHT_AND_VERTICAL_BOTTOM, layer: MyScreenSpaceLayer.BelowHud);
 
 
             float rowWidth = ColorOptions.Length * SwatchWidth + (ColorOptions.Length - 1) * SwatchGap;
@@ -106,11 +106,11 @@ namespace Jcraft97.MarkerAmmo
                 if (i == _selection)
                 {   //Selecter box
                     MyScreenSpaceSprite.Draw(square, new Vector2(swatchLeft - SelectionPadding, rowTop - SelectionPadding), new Vector2(SwatchWidth + SelectionPadding * 2f, SwatchHeight + SelectionPadding * 2f), 
-                    Color.White, MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.AboveHud);
+                    Color.White, MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.BelowHud);
                 }
                 //All the color boxes
                 MyScreenSpaceSprite.Draw(square, new Vector2(swatchLeft, rowTop), new Vector2(SwatchWidth, SwatchHeight), ColorOptions[i].Color, 
-                MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.AboveHud);
+                MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.BelowHud);
             }
         }
 
