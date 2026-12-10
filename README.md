@@ -29,4 +29,4 @@ The values are validated when loaded. Invalid colors or out-of-range numeric val
 
 ## In-game color control
 
-While the semi-auto pistol is held, a small screen-space indicator shows the current highlight color. Scroll the mouse wheel to cycle through preset RGB colors; each change saves to the world's `HighlightColorName` setting.
+While the semi-auto pistol is held, a compact screen-space panel shows five color swatches. A slightly larger box marks the selected color. Scroll the mouse wheel to cycle through the presets; each change saves to the world's `HighlightColorName` setting. The panel uses the vanilla HUD tint `(41, 54, 62)` and scales RGB with HUD background opacity to better match vanilla transparency.

@@ -15,7 +15,7 @@ Roughly speaking, the C# scripts are the “brains” of the mod, while the SBC 
 ### C#
 - `data/Scripts/MA/MarkerAmmoHitHandler.cs` registers a projectile hit interceptor in supported local and multiplayer sessions, identifies `MA_MarkerAmmo` hits, and applies/removes local character highlights.
 - `data/Scripts/MA/MarkerAmmoHitHandler.cs` updates the in-game color control and applies its selected setting to hit highlights.
-- `data/Scripts/MA/MarkerAmmoColorPicker.cs` draws a compact screen-space color indicator while the semi-auto pistol is held, cycles preset colors with the scroll wheel, and uses the vanilla HUD background tint and opacity adjustment.
+- `data/Scripts/MA/MarkerAmmoColorPicker.cs` draws five screen-space color swatches while the semi-auto pistol is held, marks the selected swatch with a slightly larger box, cycles presets with the scroll wheel, and uses the vanilla HUD background tint and opacity adjustment.
 - `data/Scripts/MA/WriteToFile.cs` loads and saves world-level `settings.xml`, validates settings, and parses highlight colors.
 ### SBC
 - `data/Ammos_MarkerAmmo.sbc` defines the `MA_MarkerAmmo` projectile.
@@ -33,7 +33,7 @@ Roughly speaking, the C# scripts are the “brains” of the mod, while the SBC 
 - A hit is accepted only when the projectile ammo subtype equals `MarkerAmmoSettings.AmmoSubtype` and the hit entity is a player-controlled character.
 - Highlights are tracked by character name and expire after 60 frames per configured highlight duration second.
 - Highlights are cleared from tracked entities when the session component unloads or the world ends.
-- The color indicator is available in server-authoritative sessions while the semi-auto pistol is held. Scrolling changes and saves the selected preset to `HighlightColorName`; its panel background uses the `(41, 54, 62)` HUD tint and scales RGB with `IMySession.Config.HUDBkOpacity`.
+- The color indicator is available in server-authoritative sessions while the semi-auto pistol is held. Scrolling changes and saves the selected preset to `HighlightColorName`; its panel contains five swatches and uses the `(41, 54, 62)` HUD tint, scaling RGB with `IMySession.Config.HUDBkOpacity`.
 - The ammo subtype setting is the connection between runtime hit detection and the SBC ammo definition. Change both together if renaming it.
 
 ## Settings
