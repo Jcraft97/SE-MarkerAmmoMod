@@ -26,3 +26,9 @@ The mod creates and reads `settings.xml` through SE1 world storage. If the file 
 - `HighlightColorName`: RGB as `R,G,B`, or RGBA as `R,G,B,A`. Values must use decimal bytes from 0 to 255.
 
 The values are validated when loaded. Invalid colors or out-of-range numeric values use the documented defaults.
+
+## In-game color picker draft
+
+On the server-authoritative session, press `F6` to open a screen-space highlight color palette. Use Left/Right and Enter, or click a swatch and Apply, to save one of its eight preset RGB colors to the world's `HighlightColorName` setting. Escape or F6 closes the picker without applying a preview. Mouse selection is available when the game exposes a GUI cursor.
+
+This is a rough first pass; it edits the same world setting as `settings.xml` and does not add a separate configuration file.
