@@ -122,7 +122,7 @@ namespace Jcraft97.MarkerAmmo
         {
             SetHighlightForAllExceptBots(entityName,true, _settings.HighlightThickness, _settings.HighlightPulseTimeInFrames, _colorPicker.SelectedColor);
         }
-        //Digi fix <summary>Because bot presence causes SetHighlightForAll() to crash</summary>
+        ///<summary>Digi's fix: Because bot presence causes SetHighlightForAll() to crash</summary>
         private static void SetHighlightForAllExceptBots(string entityName, bool enabled = true, int thickness = 10, int pulseTimeInFrames = 120, VRageMath.Color color = default(VRageMath.Color))
         {
             TmpPlayers.Clear();
@@ -134,6 +134,7 @@ namespace Jcraft97.MarkerAmmo
                         continue;
 
                     MyVisualScriptLogicProvider.SetHighlight(entityName, enabled, thickness, pulseTimeInFrames, color, p.IdentityId);
+                    MyLog.Default.WriteLineAndConsole("MarkerAmmo: Highlight set for" + entityName + p.IdentityId + p.IsBot);
                 }
                 TmpPlayers.Clear();
             }
