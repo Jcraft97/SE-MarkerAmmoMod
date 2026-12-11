@@ -19,11 +19,11 @@ namespace Jcraft97.MarkerAmmo
 
         private static readonly ColorOption[] ColorOptions =
         {
-            new ColorOption(new Color(255, 0, 0)),
-            new ColorOption(new Color(255, 128, 0)),
-            new ColorOption(new Color(255, 255, 0)),
-            new ColorOption(new Color(0, 255, 0)),
-            new ColorOption(new Color(0, 0, 255))
+            new ColorOption(new Color(255, 0, 0, 0.05f)),// Red
+            new ColorOption(new Color(255, 128, 0, 0.05f)),// Orange
+            new ColorOption(new Color(255, 255, 0, 0.05f)),// Yellow
+            new ColorOption(new Color(0, 255, 0, 0.05f)),// Green
+            new ColorOption(new Color(0, 0, 255, 0.05f))// Blue
         };
 
         private const float PanelPositionLeft = 0.84f;
@@ -103,14 +103,21 @@ namespace Jcraft97.MarkerAmmo
             for (int i = 0; i < ColorOptions.Length; i++)
             {
                 float swatchLeft = rowLeft + i * (SwatchWidth + SwatchGap);
+                
+                //set the alpha color for ui
+                Color swatchColor = ColorOptions[i].Color;
+                swatchColor.A = 255;
+                
+                //All the color boxes
+                MyScreenSpaceSprite.Draw(square, new Vector2(swatchLeft, rowTop), new Vector2(SwatchWidth, SwatchHeight), swatchColor, 
+                MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.AboveHud);
+                
                 if (i == _selection)
                 {   //Selecter box
                     MyScreenSpaceSprite.Draw(square, new Vector2(swatchLeft - SelectionPadding, rowTop - SelectionPadding), new Vector2(SwatchWidth + SelectionPadding * 2f, SwatchHeight + SelectionPadding * 2f), 
                     Color.White, MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.BelowHud);
                 }
-                //All the color boxes
-                MyScreenSpaceSprite.Draw(square, new Vector2(swatchLeft, rowTop), new Vector2(SwatchWidth, SwatchHeight), ColorOptions[i].Color, 
-                MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.BelowHud);
+
             }
         }
 

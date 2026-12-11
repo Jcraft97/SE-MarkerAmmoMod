@@ -14,7 +14,7 @@ namespace Jcraft97.MarkerAmmo
         public string AmmoSubtype { get; set; } = "MA_MarkerAmmo";
         public int HighlightDurationSeconds { get; set; } = 20;
         public int HighlightPulseTimeInFrames { get; set; } = 0;
-        public int HighlightThickness { get; set; } = 10;
+        public int HighlightThickness { get; set; } = 1;
     }
 
     // must be lower priority number than MyHighlightSystem
@@ -108,7 +108,7 @@ namespace Jcraft97.MarkerAmmo
                 return;
 
             var character = hitInfo.HitEntity as IMyCharacter;
-            if (character == null || MyAPIGateway.Players.GetPlayerControllingEntity(character) == null)
+            if (character == null)
                 return;
 
             _highlightedEntityTimers[character.Name] = new HighlightTimer
