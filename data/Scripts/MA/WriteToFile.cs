@@ -56,7 +56,7 @@ namespace Jcraft97.MarkerAmmo
             try
             {
                 if (!MyAPIGateway.Utilities.FileExistsInWorldStorage(filename, type)) return default(T);
-                
+
                 else
                     using (var reader = MyAPIGateway.Utilities.ReadFileInWorldStorage(filename, type))
                     {

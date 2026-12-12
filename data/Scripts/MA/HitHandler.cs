@@ -119,7 +119,7 @@ namespace Jcraft97.MarkerAmmo
                 {
                     if (_highlightedEntityTimers.ContainsKey(highlightedEntity.Key))
                         SetHighlightForAllExceptBots(highlightedEntity.Key, true, _settings.HighlightThickness, _settings.HighlightPulseTimeInFrames, highlightedEntity.Value);
-                        MyLog.Default.WriteLineAndConsole(">>>MarkerAmmo: Reloaded set highlight for " + highlightedEntity.Key + " " + highlightedEntity.Value);
+                    MyLog.Default.WriteLineAndConsole(">>>MarkerAmmo: Reloaded set highlight for " + highlightedEntity.Key + " " + highlightedEntity.Value);
                 }
             });
 
@@ -139,7 +139,8 @@ namespace Jcraft97.MarkerAmmo
             var color = _colorPicker.SelectedColor;
             _highlightedEntityTimers[character.Name] = new HighlightTimer
             {
-                FramesRemaining = _settings.HighlightDurationSeconds * 60, SavedColor = color
+                FramesRemaining = _settings.HighlightDurationSeconds * 60,
+                SavedColor = color
             };
             SetHighlightForAllExceptBots(character.Name, true, _settings.HighlightThickness, _settings.HighlightPulseTimeInFrames, _colorPicker.SelectedColor);
             MyLog.Default.WriteLineAndConsole(">>>MarkerAmmo: Highlight set for " + character.Name);
@@ -166,8 +167,8 @@ namespace Jcraft97.MarkerAmmo
         private void ClearTrackedHighlights()
         {
             foreach (var entityName in _highlightedEntityTimers.Keys)
-                SetHighlightForAllExceptBots(entityName, false, -1, _settings.HighlightPulseTimeInFrames,  _colorPicker.SelectedColor);
-                MyLog.Default.WriteLineAndConsole(">>>MarkerAmmo: Removed Highlight set");
+                SetHighlightForAllExceptBots(entityName, false, -1, _settings.HighlightPulseTimeInFrames, _colorPicker.SelectedColor);
+            MyLog.Default.WriteLineAndConsole(">>>MarkerAmmo: Removed Highlight set");
 
             _highlightedEntityTimers.Clear();
         }

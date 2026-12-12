@@ -103,18 +103,18 @@ namespace Jcraft97.MarkerAmmo
             for (int i = 0; i < ColorOptions.Length; i++)
             {
                 float swatchLeft = rowLeft + i * (SwatchWidth + SwatchGap);
-                
+
                 //set the alpha color for ui
                 Color swatchColor = ColorOptions[i].Color;
                 swatchColor.A = 255;
-                
+
                 //All the color boxes
-                MyScreenSpaceSprite.Draw(square, new Vector2(swatchLeft, rowTop), new Vector2(SwatchWidth, SwatchHeight), swatchColor, 
+                MyScreenSpaceSprite.Draw(square, new Vector2(swatchLeft, rowTop), new Vector2(SwatchWidth, SwatchHeight), swatchColor,
                 MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.AboveHud);// This needs to stay as AboveHud
-                
+
                 if (i == _selection)
                 {   //Selecter box
-                    MyScreenSpaceSprite.Draw(square, new Vector2(swatchLeft - SelectionPadding, rowTop - SelectionPadding), new Vector2(SwatchWidth + SelectionPadding * 2f, SwatchHeight + SelectionPadding * 2f), 
+                    MyScreenSpaceSprite.Draw(square, new Vector2(swatchLeft - SelectionPadding, rowTop - SelectionPadding), new Vector2(SwatchWidth + SelectionPadding * 2f, SwatchHeight + SelectionPadding * 2f),
                     new Color(150, 150, 150, 255), MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.BelowHud);
                 }
 
@@ -129,17 +129,6 @@ namespace Jcraft97.MarkerAmmo
             var objectBuilder = tool.GetObjectBuilder();
             return objectBuilder != null &&
                 string.Equals(objectBuilder.SubtypeName, "SemiAutoPistolGun", StringComparison.Ordinal);
-        }
-
-        private static int FindColorOption(Color color)
-        {
-            for (int i = 0; i < ColorOptions.Length; i++)
-            {
-                if (ColorOptions[i].Color.Equals(color))
-                    return i;
-            }
-
-            return -1;
         }
 
         private void SelectColor(int index)
