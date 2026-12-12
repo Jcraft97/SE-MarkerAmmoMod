@@ -110,12 +110,12 @@ namespace Jcraft97.MarkerAmmo
                 
                 //All the color boxes
                 MyScreenSpaceSprite.Draw(square, new Vector2(swatchLeft, rowTop), new Vector2(SwatchWidth, SwatchHeight), swatchColor, 
-                MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.AboveHud);
+                MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.BelowHud);
                 
                 if (i == _selection)
                 {   //Selecter box
                     MyScreenSpaceSprite.Draw(square, new Vector2(swatchLeft - SelectionPadding, rowTop - SelectionPadding), new Vector2(SwatchWidth + SelectionPadding * 2f, SwatchHeight + SelectionPadding * 2f), 
-                    Color.White, MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.BelowHud);
+                    new Color(150, 150, 150, 255), MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.BelowHud);
                 }
 
             }
