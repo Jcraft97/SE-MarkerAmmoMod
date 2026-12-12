@@ -135,7 +135,7 @@ There is nothing else I need to say here.
 
 ### 7. Always document changes in the README and AGENTS files.
 
-We need to keep the README and AGENTS files up to date with any changes made to the mod. This includes new features, bug fixes, and any other relevant information. This is important for both users and future maintainers of the mod. Always include a brief description of the change, the reason for the change, and any relevant links or references. Try not to override existing information in the README and AGENTS files, but if that info is outdated or incorrect, please update it. If you are unsure about what to include in the documentation, please ask for guidance.
+We need to keep the AGENTS file up to date with any changes made to the mod. This includes new features, bug fixes, and any other relevant information. This is important for both users and future maintainers of the mod. Always include a brief description of the change, the reason for the change, and any relevant links or references. Try not to override existing information in the README and AGENTS files, but if that info is outdated or incorrect, please update it. If you are unsure about what to include in the documentation, please ask for guidance.
 
 ### Shorthand Names
 
