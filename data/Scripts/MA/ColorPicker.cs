@@ -110,7 +110,7 @@ namespace Jcraft97.MarkerAmmo
                 
                 //All the color boxes
                 MyScreenSpaceSprite.Draw(square, new Vector2(swatchLeft, rowTop), new Vector2(SwatchWidth, SwatchHeight), swatchColor, 
-                MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.BelowHud);
+                MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.AboveHud);// This needs to stay as AboveHud
                 
                 if (i == _selection)
                 {   //Selecter box
