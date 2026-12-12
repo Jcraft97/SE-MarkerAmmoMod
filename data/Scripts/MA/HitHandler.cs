@@ -12,7 +12,7 @@ namespace Jcraft97.MarkerAmmo
     public class MarkerAmmoSettings
     {
         public string AmmoSubtype { get; set; } = "MA_MarkerAmmo";
-        public int HighlightDurationSeconds { get; set; } = 20;
+        public int HighlightDurationSeconds { get; set; } = 60;// 60 should be default
         public int HighlightPulseTimeInFrames { get; set; } = 0;
         public int HighlightThickness { get; set; } = 1;
     }
@@ -26,6 +26,7 @@ namespace Jcraft97.MarkerAmmo
         private sealed class HighlightTimer
         {
             public int FramesRemaining;
+            public VRageMath.Color SavedColor;
         }
 
         private readonly Dictionary<string, HighlightTimer> _highlightedEntityTimers = new Dictionary<string, HighlightTimer>();
@@ -39,6 +40,7 @@ namespace Jcraft97.MarkerAmmo
         {
             _settings = Write.Load();
             _colorPicker = new MarkerAmmoColorPicker();
+
             if (MyAPIGateway.Multiplayer == null || !MyAPIGateway.Multiplayer.IsServer)
                 return;
 
@@ -95,9 +97,32 @@ namespace Jcraft97.MarkerAmmo
         }
 
         public override MyObjectBuilder_SessionComponent GetObjectBuilder()
-        // Clear highlights on unload
+        // HACK: Highlights are saved to Sandbox.sbc. Temporarily remove them while
+        // the object builder is created, then restore them on the next game thread tick.
         {
-            ClearTrackedHighlights();
+            if (_settings == null || _colorPicker == null)
+                return null;
+
+            var highlightColors = new Dictionary<string, VRageMath.Color>();
+            foreach (var highlightedEntity in _highlightedEntityTimers)
+                highlightColors.Add(highlightedEntity.Key, highlightedEntity.Value.SavedColor);
+
+            foreach (var entityName in highlightColors.Keys)//unload
+            {
+                SetHighlightForAllExceptBots(entityName, false, -1);
+                MyLog.Default.WriteLineAndConsole(">>>MarkerAmmo: Temporarily removed set highlight for " + entityName);
+            }
+
+            MyAPIGateway.Utilities.InvokeOnGameThread(() =>//reload
+            {
+                foreach (var highlightedEntity in highlightColors)
+                {
+                    if (_highlightedEntityTimers.ContainsKey(highlightedEntity.Key))
+                        SetHighlightForAllExceptBots(highlightedEntity.Key, true, _settings.HighlightThickness, _settings.HighlightPulseTimeInFrames, highlightedEntity.Value);
+                        MyLog.Default.WriteLineAndConsole(">>>MarkerAmmo: Reloaded set highlight for " + highlightedEntity.Key + " " + highlightedEntity.Value);
+                }
+            });
+
             return null;
         }
 
@@ -111,17 +136,15 @@ namespace Jcraft97.MarkerAmmo
             if (character == null)
                 return;
 
+            var color = _colorPicker.SelectedColor;
             _highlightedEntityTimers[character.Name] = new HighlightTimer
             {
-                FramesRemaining = _settings.HighlightDurationSeconds * 60
+                FramesRemaining = _settings.HighlightDurationSeconds * 60, SavedColor = color
             };
-            ApplyHighlight(character.Name);
+            SetHighlightForAllExceptBots(character.Name, true, _settings.HighlightThickness, _settings.HighlightPulseTimeInFrames, _colorPicker.SelectedColor);
+            MyLog.Default.WriteLineAndConsole(">>>MarkerAmmo: Highlight set for " + character.Name);
         }
 
-        private void ApplyHighlight(string entityName)
-        {
-            SetHighlightForAllExceptBots(entityName,true, _settings.HighlightThickness, _settings.HighlightPulseTimeInFrames, _colorPicker.SelectedColor);
-        }
         ///<summary>Digi's fix: Because bot presence causes SetHighlightForAll() to crash</summary>
         private static void SetHighlightForAllExceptBots(string entityName, bool enabled = true, int thickness = 10, int pulseTimeInFrames = 120, VRageMath.Color color = default(VRageMath.Color))
         {
@@ -134,7 +157,7 @@ namespace Jcraft97.MarkerAmmo
                         continue;
 
                     MyVisualScriptLogicProvider.SetHighlight(entityName, enabled, thickness, pulseTimeInFrames, color, p.IdentityId);
-                    MyLog.Default.WriteLineAndConsole("MarkerAmmo: Highlight set for" + entityName + p.IdentityId + p.IsBot);
+                    MyLog.Default.WriteLineAndConsole(">>>MarkerAmmo: SetHighlightForAllExceptBots Called " + entityName + " " + p.IdentityId + " Is player Bot:" + p.IsBot);
                 }
                 TmpPlayers.Clear();
             }
@@ -144,6 +167,7 @@ namespace Jcraft97.MarkerAmmo
         {
             foreach (var entityName in _highlightedEntityTimers.Keys)
                 SetHighlightForAllExceptBots(entityName, false, -1, _settings.HighlightPulseTimeInFrames,  _colorPicker.SelectedColor);
+                MyLog.Default.WriteLineAndConsole(">>>MarkerAmmo: Removed Highlight set");
 
             _highlightedEntityTimers.Clear();
         }

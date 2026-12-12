@@ -83,7 +83,7 @@ namespace Jcraft97.MarkerAmmo
         {
             if (!_isVisible)
                 return;
-            // Convert opacity
+            // Digi's code: convert opacity
             float hudBackgroundOpacity = Math.Max(0f, Math.Min(1f,
                 MyAPIGateway.Session.Config.HUDBkOpacity));
             Color backgroundColor = new Color(41, 54, 62);
