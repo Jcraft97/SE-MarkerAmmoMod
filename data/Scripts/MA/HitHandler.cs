@@ -91,7 +91,7 @@ namespace Jcraft97.MarkerAmmo
             }
         }
 
-        public override void Draw()
+        public override void Draw()// gets called 60 times a second after all other update methods, regardless of framerate, game pause or MyUpdateOrder.
         {
             _colorPicker.Draw();
         }

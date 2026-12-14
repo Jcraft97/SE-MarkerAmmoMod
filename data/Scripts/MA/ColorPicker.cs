@@ -19,11 +19,11 @@ namespace Jcraft97.MarkerAmmo
 
         private static readonly ColorOption[] ColorOptions =
         {
-            new ColorOption(new Color(255, 0, 0, 0.05f)),// Red
-            new ColorOption(new Color(255, 128, 0, 0.05f)),// Orange
-            new ColorOption(new Color(255, 255, 0, 0.05f)),// Yellow
-            new ColorOption(new Color(0, 255, 0, 0.05f)),// Green
-            new ColorOption(new Color(0, 0, 255, 0.05f))// Blue
+            new ColorOption(new Color(255, 0, 0, 13)),// Red
+            new ColorOption(new Color(255, 128, 0, 13)),// Orange
+            new ColorOption(new Color(255, 255, 0, 13)),// Yellow
+            new ColorOption(new Color(0, 255, 0, 13)),// Green
+            new ColorOption(new Color(0, 0, 255, 13))// Blue
         };
 
         private const float PanelPositionLeft = 0.75f;
@@ -79,7 +79,7 @@ namespace Jcraft97.MarkerAmmo
                     (_selection + ColorOptions.Length - 1) % ColorOptions.Length);
         }
 
-        public void Draw()
+        public void Draw()// gets called 60 times a second after all other update methods, regardless of framerate, game pause or MyUpdateOrder.
         {
             if (!_isVisible)
                 return;
@@ -105,7 +105,7 @@ namespace Jcraft97.MarkerAmmo
                 float SwatchLeft = rowLeft + i * (SwatchWidth + SwatchGap);
 
                 //set the alpha color for ui
-                Color swatchColor = ColorOptions[i].Color;
+                var swatchColor = ColorOptions[i].Color;
                 swatchColor.A = 255;
 
                 //All the color boxes
