@@ -12,6 +12,7 @@ namespace Jcraft97.MarkerAmmo
 {
     /// <summary>
     /// Broadcasts confirmed marker hits and draws their short-lived tracer on each client.
+    /// This code was fully made by Codex, I haven't cleaned it up yet.
     /// </summary>
     internal static class MarkerAmmoTracer
     {

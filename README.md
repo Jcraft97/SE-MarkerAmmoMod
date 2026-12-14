@@ -16,11 +16,11 @@ The mod creates and reads `settings.xml` through SE1 world storage. If the file 
 <?xml version="1.0" encoding="utf-8"?>
 <MarkerAmmoSettings>
   <AmmoSubtype>MA_MarkerAmmo</AmmoSubtype>
-  <HighlightDurationSeconds>20</HighlightDurationSeconds>
+  <HighlightDurationSeconds>60</HighlightDurationSeconds>
   <HighlightPulseTimeInFrames>0</HighlightPulseTimeInFrames>
-  <HighlightThickness>10</HighlightThickness>
+  <HighlightThickness>1</HighlightThickness>
   <TracerEnabled>true</TracerEnabled>
-  <TracerDurationSeconds>0.75</TracerDurationSeconds>
+  <TracerDurationSeconds>2.0</TracerDurationSeconds>
   <TracerThickness>0.025</TracerThickness>
 </MarkerAmmoSettings>
 ```
