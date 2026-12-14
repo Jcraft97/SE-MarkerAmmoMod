@@ -47,11 +47,13 @@ namespace Jcraft97.MarkerAmmo
             MyLog.Default.WriteLineAndConsole("Marker Ammo tracer: secure network handler registered; server=" + _isServer);
         }
 
-        public static void AddAndBroadcast(Vector3D start, Vector3D end, Color color)
+        public static void AddAndBroadcast(MyProjectileInfo projectile, Vector3D end, Color color)
         {
             if (!_isServer || MyAPIGateway.Multiplayer == null)
                 return;
 
+            string startSource;
+            var start = GetWeaponStart(projectile, out startSource);
             var line = new TracerLine
             {
                 Start = start,
@@ -65,7 +67,7 @@ namespace Jcraft97.MarkerAmmo
                 ActiveLines.Add(line);
 
             MyLog.Default.WriteLineAndConsole(
-                "Marker Ammo tracer: marker character hit; start=" + start + "; hit=" + end +
+                "Marker Ammo tracer: marker character hit; start=" + start + "; startSource=" + startSource + "; hit=" + end +
                 "; length=" + Vector3D.Distance(start, end) + "m" +
                 "; dedicated=" + (MyAPIGateway.Utilities != null && MyAPIGateway.Utilities.IsDedicated));
 
@@ -209,6 +211,48 @@ namespace Jcraft97.MarkerAmmo
             return !double.IsNaN(vector.X) && !double.IsInfinity(vector.X) &&
                    !double.IsNaN(vector.Y) && !double.IsInfinity(vector.Y) &&
                    !double.IsNaN(vector.Z) && !double.IsInfinity(vector.Z);
+        }
+
+        private static Vector3D GetWeaponStart(MyProjectileInfo projectile, out string source)
+        {
+            var shooterCharacter = projectile.OwnerEntityAbsolute as IMyCharacter;
+            if (shooterCharacter == null)
+                shooterCharacter = projectile.OwnerEntity as IMyCharacter;
+
+            if (shooterCharacter != null)
+            {
+                var equippedTool = shooterCharacter.EquippedTool;
+                var shootOrigin = equippedTool as IMyShootOrigin;
+                if (shootOrigin != null)
+                {
+                    source = "equipped weapon shoot origin";
+                    return shootOrigin.ShootOrigin;
+                }
+
+                if (equippedTool != null)
+                {
+                    source = "equipped weapon world matrix";
+                    return equippedTool.WorldMatrix.Translation;
+                }
+
+                source = "shooter head matrix";
+                return shooterCharacter.GetHeadMatrix(true).Translation;
+            }
+
+            if (projectile.OwnerEntity != null)
+            {
+                source = "owner entity world matrix";
+                return projectile.OwnerEntity.WorldMatrix.Translation;
+            }
+
+            if (projectile.OwnerEntityAbsolute != null)
+            {
+                source = "absolute owner world matrix";
+                return projectile.OwnerEntityAbsolute.WorldMatrix.Translation;
+            }
+
+            source = "projectile origin fallback";
+            return projectile.Origin;
         }
     }
 
