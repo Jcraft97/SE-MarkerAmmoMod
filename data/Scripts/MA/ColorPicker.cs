@@ -23,17 +23,18 @@ namespace Jcraft97.MarkerAmmo
             new ColorOption(new Color(255, 128, 0, 13)),// Orange
             new ColorOption(new Color(255, 255, 0, 13)),// Yellow
             new ColorOption(new Color(0, 255, 0, 13)),// Green
+            new ColorOption(new Color(0, 255, 255, 13)),// Teal
             new ColorOption(new Color(0, 0, 255, 13))// Blue
         };
 
-        private const float PanelPositionLeft = 0.75f;
-        private const float PanelPositionTop = 0.832f;
-        private const float BackGroundWidth = 0.085f;
-        private const float BackGroundHeight = 0.020f;
-        private const float SwatchWidth = 0.012f;
-        private const float SwatchHeight = 0.012f;
-        private const float SwatchGap = 0.004f;
-        private const float SelectorPadding = 0.001f;
+        private const int PanelPositionLeft = 1742;
+        private const int PanelPositionTop = 1205;
+        private const int BackGroundWidth = 190;
+        private const int BackGroundHeight = 35;
+        private const int SwatchWidth = 20;
+        private const int SwatchHeight = 20;
+        private const int SwatchGap = 10;
+        private const int SelectorPadding = 3;
 
         private VRage.ModAPI.IMyEntity _equippedTool;
         private bool _isPistolEquipped;
@@ -91,31 +92,34 @@ namespace Jcraft97.MarkerAmmo
             backgroundColor.A = (byte)(hudBackgroundOpacity * 255f);
 
             var square = MyStringId.GetOrCompute("Square");
+
             //background box
-            MyScreenSpaceSprite.Draw(square, new Vector2(PanelPositionLeft, PanelPositionTop), new Vector2(BackGroundWidth, BackGroundHeight),
-                backgroundColor, layer: MyScreenSpaceLayer.BelowHud);
+            var BOX2 = new Rectangle(PanelPositionLeft, PanelPositionTop, BackGroundWidth, BackGroundHeight);
+            
+            MyScreenSpaceSprite.DrawPixels(square, BOX2, null, backgroundColor, layer: MyScreenSpaceLayer.BelowHud);
 
-
-            float rowWidth = ColorOptions.Length * SwatchWidth + (ColorOptions.Length - 1) * SwatchGap;
-            float rowLeft = PanelPositionLeft + (BackGroundWidth - rowWidth) / 2f;
-            float SwatchTop = PanelPositionTop + (BackGroundHeight - SwatchHeight) / 2f;
+            int rowWidth = ColorOptions.Length * SwatchWidth + (ColorOptions.Length - 1) * SwatchGap;
+            int rowLeft = PanelPositionLeft + (BackGroundWidth - rowWidth) / 2;
+            int SwatchTop = PanelPositionTop + (BackGroundHeight - SwatchHeight) / 2;
 
             for (int i = 0; i < ColorOptions.Length; i++)
             {
-                float SwatchLeft = rowLeft + i * (SwatchWidth + SwatchGap);
+                int SwatchLeft = rowLeft + i * (SwatchWidth + SwatchGap);
 
                 //set the alpha color for ui
                 var swatchColor = ColorOptions[i].Color;
                 swatchColor.A = 255;
 
                 //All the color boxes
-                MyScreenSpaceSprite.Draw(square, new Vector2(SwatchLeft, SwatchTop), new Vector2(SwatchWidth, SwatchHeight), swatchColor,
-                    layer: MyScreenSpaceLayer.AboveHud);// This needs to stay as AboveHud
+                var BOX1 = new Rectangle(SwatchLeft, SwatchTop, SwatchWidth, SwatchHeight);
+
+                MyScreenSpaceSprite.DrawPixels(square, BOX1, null, swatchColor, layer: MyScreenSpaceLayer.AboveHud);// This needs to stay as AboveHud
 
                 if (i == _selection)
                 {   //Selecter box
-                    MyScreenSpaceSprite.Draw(square, new Vector2(SwatchLeft - SelectorPadding, SwatchTop - SelectorPadding), new Vector2(SwatchWidth + SelectorPadding * 2f, SwatchHeight + SelectorPadding * 2f),
-                        new Color(150, 150, 150, 255), layer: MyScreenSpaceLayer.BelowHud);
+                    var BOX3 = new Rectangle(SwatchLeft - SelectorPadding, SwatchTop - SelectorPadding, SwatchWidth + SelectorPadding*2, SwatchHeight + SelectorPadding*2);
+
+                    MyScreenSpaceSprite.DrawPixels(square, BOX3, null, new Color(150, 150, 150, 255), layer: MyScreenSpaceLayer.BelowHud);
                 }
 
             }
