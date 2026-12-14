@@ -40,6 +40,7 @@ namespace Jcraft97.MarkerAmmo
         {
             _settings = Write.Load();
             _colorPicker = new MarkerAmmoColorPicker();
+            MarkerAmmoTracer.Load();
 
             if (MyAPIGateway.Multiplayer == null || !MyAPIGateway.Multiplayer.IsServer)
                 return;
@@ -60,6 +61,8 @@ namespace Jcraft97.MarkerAmmo
             if (_settings != null)
                 Write.Save(_settings);
 
+            MarkerAmmoTracer.Unload();
+
             if (_projectiles != null)
             {
                 _projectiles.RemoveOnHitInterceptor(_projectileHitInterceptor);
@@ -72,6 +75,7 @@ namespace Jcraft97.MarkerAmmo
         public override void UpdateAfterSimulation()
         {
             _colorPicker.Update();
+            MarkerAmmoTracer.Update();
 
             if (_projectiles == null || _highlightedEntityTimers.Count == 0)
                 return;
@@ -94,6 +98,7 @@ namespace Jcraft97.MarkerAmmo
         public override void Draw()// gets called 60 times a second after all other update methods, regardless of framerate, game pause or MyUpdateOrder.
         {
             _colorPicker.Draw();
+            MarkerAmmoTracer.Draw();
         }
 
         public override MyObjectBuilder_SessionComponent GetObjectBuilder()
@@ -137,6 +142,7 @@ namespace Jcraft97.MarkerAmmo
                 return;
 
             var color = _colorPicker.SelectedColor;
+            MarkerAmmoTracer.AddAndBroadcast(projectile.Origin, hitInfo.HitPosition, color);
             _highlightedEntityTimers[character.Name] = new HighlightTimer
             {
                 FramesRemaining = _settings.HighlightDurationSeconds * 60,

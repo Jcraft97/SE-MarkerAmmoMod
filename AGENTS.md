@@ -16,6 +16,7 @@ Roughly speaking, the C# scripts are the “brains” of the mod, while the SBC 
 
 ### C#
 - `data/Scripts/MA/HitHandler.cs` registers a projectile hit interceptor in supported local and multiplayer sessions, identifies `MA_MarkerAmmo` hits, and applies/removes character highlights for non-bot players.
+- `data/Scripts/MA/MarkerAmmoTracer.cs` broadcasts confirmed marker hit endpoints from the server and draws a brief line on each connected client.
 - `data/Scripts/MA/MarkerAmmoColorPicker.cs` draws five screen-space color swatches while the semi-auto pistol is held, marks the selected swatch with a slightly larger box, cycles presets with the scroll wheel, and uses the vanilla HUD background tint and opacity adjustment.
 - `data/Scripts/MA/WriteToFile.cs` loads and saves world-level `settings.xml` and validates settings.
 ### SBC
@@ -31,6 +32,9 @@ Roughly speaking, the C# scripts are the “brains” of the mod, while the SBC 
 - The session component runs after simulation with descriptor priority `-5000`, before the highlight system it relies on.
 - Hit handling runs in local worlds and multiplayer sessions when the session is server-authoritative and the projectile API is available.
 - A hit is accepted only when the projectile ammo subtype equals `MarkerAmmoSettings.AmmoSubtype` and the hit entity is a character.
+- Confirmed marker hits broadcast the projectile origin and hit position to connected players; clients draw a selected-color tracer for 45 simulation frames with `MySimpleObjectDraw.DrawLine`.
+- Tracer messages use a session-scoped secure network handler and SE's ProtoBuf-backed binary utilities; receivers accept them only from the server and unregister the handler when the session unloads.
+- Tracer logging reports handler registration, server sends, client receipt, the first successful draw, and the first draw failure for troubleshooting.
 - Highlights are sent individually to non-bot players; do not use `SetHighlightForAll`, because bots can cause the game's all-player highlight implementation to throw.
 - Highlights are tracked by character name and expire after 60 frames per configured highlight duration second.
 - Highlights are cleared from tracked entities when the session component unloads or the world ends.
