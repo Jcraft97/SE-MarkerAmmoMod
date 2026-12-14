@@ -65,7 +65,8 @@ namespace Jcraft97.MarkerAmmo
                 ActiveLines.Add(line);
 
             MyLog.Default.WriteLineAndConsole(
-                "Marker Ammo tracer: marker character hit; origin=" + start + "; hit=" + end +
+                "Marker Ammo tracer: marker character hit; start=" + start + "; hit=" + end +
+                "; length=" + Vector3D.Distance(start, end) + "m" +
                 "; dedicated=" + (MyAPIGateway.Utilities != null && MyAPIGateway.Utilities.IsDedicated));
 
             var packet = MyAPIGateway.Utilities.SerializeToBinary(new MarkerAmmoTracerPacket
@@ -83,12 +84,19 @@ namespace Jcraft97.MarkerAmmo
             });
             Players.Clear();
             MyAPIGateway.Multiplayer.Players.GetPlayers(Players);
+            var enumeratedPlayerCount = Players.Count;
+            var skippedLocalCount = 0;
             var recipientCount = 0;
             var sendFailureCount = 0;
             foreach (var player in Players)
             {
-                if (player == null || player.SteamUserId == MyAPIGateway.Multiplayer.MyId)
+                if (player == null)
                     continue;
+                if (player.SteamUserId == MyAPIGateway.Multiplayer.MyId)
+                {
+                    skippedLocalCount++;
+                    continue;
+                }
 
                 if (MyAPIGateway.Multiplayer.SendMessageTo(NetworkChannel, packet, player.SteamUserId, reliable: true))
                     recipientCount++;
@@ -97,7 +105,9 @@ namespace Jcraft97.MarkerAmmo
             }
             Players.Clear();
             MyLog.Default.WriteLineAndConsole(
-                "Marker Ammo tracer: broadcast attempted; sent=" + recipientCount + "; failed=" + sendFailureCount);
+                "Marker Ammo tracer: broadcast attempted; players=" + enumeratedPlayerCount +
+                "; skippedLocal=" + skippedLocalCount + "; sent=" + recipientCount +
+                "; failed=" + sendFailureCount);
         }
 
         public static void Update()

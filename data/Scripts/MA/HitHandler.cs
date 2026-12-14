@@ -142,7 +142,12 @@ namespace Jcraft97.MarkerAmmo
                 return;
 
             var color = _colorPicker.SelectedColor;
-            MarkerAmmoTracer.AddAndBroadcast(projectile.Origin, hitInfo.HitPosition, color);
+            var tracerStart = projectile.OwnerEntity != null
+                ? projectile.OwnerEntity.WorldMatrix.Translation
+                : projectile.OwnerEntityAbsolute != null
+                    ? projectile.OwnerEntityAbsolute.WorldMatrix.Translation
+                    : projectile.Origin;
+            MarkerAmmoTracer.AddAndBroadcast(tracerStart, hitInfo.HitPosition, color);
             _highlightedEntityTimers[character.Name] = new HighlightTimer
             {
                 FramesRemaining = _settings.HighlightDurationSeconds * 60,
