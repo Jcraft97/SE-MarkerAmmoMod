@@ -14,11 +14,17 @@ namespace Jcraft97.MarkerAmmo
             if (string.IsNullOrWhiteSpace(s.AmmoSubtype))
                 s.AmmoSubtype = "MA_MarkerAmmo";
             if (s.HighlightDurationSeconds <= 0)
-                s.HighlightDurationSeconds = 20;
+                s.HighlightDurationSeconds = 60;
             if (s.HighlightPulseTimeInFrames < 0)
-                s.HighlightPulseTimeInFrames = 0;
+                s.HighlightPulseTimeInFrames = 120;
             if (s.HighlightThickness <= 0)
                 s.HighlightThickness = 10;
+            if (float.IsNaN(s.TracerDurationSeconds) || float.IsInfinity(s.TracerDurationSeconds) ||
+                s.TracerDurationSeconds <= 0f || s.TracerDurationSeconds > 60f)
+                s.TracerDurationSeconds = 2.0f;
+            if (float.IsNaN(s.TracerThickness) || float.IsInfinity(s.TracerThickness) ||
+                s.TracerThickness <= 0f || s.TracerThickness > 1f)
+                s.TracerThickness = 0.025f;
 
             return s;
         }

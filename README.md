@@ -19,6 +19,9 @@ The mod creates and reads `settings.xml` through SE1 world storage. If the file 
   <HighlightDurationSeconds>20</HighlightDurationSeconds>
   <HighlightPulseTimeInFrames>0</HighlightPulseTimeInFrames>
   <HighlightThickness>10</HighlightThickness>
+  <TracerEnabled>true</TracerEnabled>
+  <TracerDurationSeconds>0.75</TracerDurationSeconds>
+  <TracerThickness>0.025</TracerThickness>
 </MarkerAmmoSettings>
 ```
 
@@ -26,6 +29,9 @@ The mod creates and reads `settings.xml` through SE1 world storage. If the file 
 - `HighlightDurationSeconds`: highlight duration.
 - `HighlightPulseTimeInFrames`: pulse timing in frames.
 - `HighlightThickness`: highlight thickness.
+- `TracerEnabled`: enables or disables hit tracer lines. Default: `true`.
+- `TracerDurationSeconds`: tracer lifetime. Default: `0.75`; values outside `(0, 60]` use the default.
+- `TracerThickness`: tracer line width. Default: `0.025`; values outside `(0, 1]` use the default.
 
 The values are validated when loaded. Invalid colors or out-of-range numeric values use the documented defaults.
 

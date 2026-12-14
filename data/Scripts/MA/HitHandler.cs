@@ -15,6 +15,9 @@ namespace Jcraft97.MarkerAmmo
         public int HighlightDurationSeconds { get; set; } = 60;// 60 should be default
         public int HighlightPulseTimeInFrames { get; set; } = 0;
         public int HighlightThickness { get; set; } = 1;
+        public bool TracerEnabled { get; set; } = true;
+        public float TracerDurationSeconds { get; set; } = 2.0f;
+        public float TracerThickness { get; set; } = 0.025f;
     }
 
     // must be lower priority number than MyHighlightSystem
@@ -40,7 +43,7 @@ namespace Jcraft97.MarkerAmmo
         {
             _settings = Write.Load();
             _colorPicker = new MarkerAmmoColorPicker();
-            MarkerAmmoTracer.Load();
+            MarkerAmmoTracer.Load(_settings);
 
             if (MyAPIGateway.Multiplayer == null || !MyAPIGateway.Multiplayer.IsServer)
                 return;

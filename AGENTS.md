@@ -32,7 +32,8 @@ Roughly speaking, the C# scripts are the “brains” of the mod, while the SBC 
 - The session component runs after simulation with descriptor priority `-5000`, before the highlight system it relies on.
 - Hit handling runs in local worlds and multiplayer sessions when the session is server-authoritative and the projectile API is available.
 - A hit is accepted only when the projectile ammo subtype equals `MarkerAmmoSettings.AmmoSubtype` and the hit entity is a character.
-- Confirmed marker hits broadcast the equipped weapon shoot origin (or a character/owner position fallback) and hit position to connected players; clients draw a selected-color tracer for 45 simulation frames with `MySimpleObjectDraw.DrawLine`.
+- Confirmed marker hits broadcast the equipped weapon shoot origin (or a character/owner position fallback) and hit position to connected players; clients draw a selected-color tracer for the configured lifetime with `MySimpleObjectDraw.DrawLine`.
+- Tracer drawing can be disabled or configured by world settings for lifetime and thickness; those render values are included in the server's packet so all clients use the same values.
 - Tracer messages use a session-scoped secure network handler and SE's ProtoBuf-backed binary utilities; receivers accept them only from the server and unregister the handler when the session unloads.
 - Tracer logging reports handler registration, server sends, client receipt, the first successful draw, and the first draw failure for troubleshooting.
 - Highlights are sent individually to non-bot players; do not use `SetHighlightForAll`, because bots can cause the game's all-player highlight implementation to throw.
@@ -48,6 +49,9 @@ Roughly speaking, the C# scripts are the “brains” of the mod, while the SBC 
 - `HighlightDurationSeconds`: highlight lifetime in seconds. Default: `20`; non-positive values fall back to `20`.
 - `HighlightPulseTimeInFrames`: highlight pulse timing in frames. Default: `0`; negative values fall back to `0`.
 - `HighlightThickness`: highlight width. Default: `10`; non-positive values fall back to `10`.
+- `TracerEnabled`: whether hit tracer lines are shown. Default: `true`.
+- `TracerDurationSeconds`: tracer lifetime in seconds. Default: `0.75`; values outside `(0, 60]` fall back to `0.75`.
+- `TracerThickness`: tracer line width. Default: `0.025`; values outside `(0, 1]` fall back to `0.025`.
 
 Keep custom settings in world storage rather than adding them to the repository.
 

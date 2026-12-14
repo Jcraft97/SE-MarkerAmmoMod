@@ -16,14 +16,13 @@ namespace Jcraft97.MarkerAmmo
     internal static class MarkerAmmoTracer
     {
         private const ushort NetworkChannel = 0x6D3A;
-        private const int VisibleFrames = 45;
-        private const float Thickness = 0.025f;
 
         private sealed class TracerLine
         {
             public Vector3D Start;
             public Vector3D End;
             public Vector4 Color;
+            public float Thickness;
             public int FramesRemaining;
         }
 
@@ -34,9 +33,11 @@ namespace Jcraft97.MarkerAmmo
         private static bool _isServer;
         private static bool _drawLogged;
         private static bool _drawErrorLogged;
+        private static MarkerAmmoSettings _settings;
 
-        public static void Load()
+        public static void Load(MarkerAmmoSettings settings)
         {
+            _settings = settings;
             var multiplayer = MyAPIGateway.Multiplayer;
             if (multiplayer == null)
                 return;
@@ -44,22 +45,28 @@ namespace Jcraft97.MarkerAmmo
             _isServer = multiplayer.IsServer;
             multiplayer.RegisterSecureMessageHandler(NetworkChannel, MessageHandler);
             _handlerRegistered = true;
-            MyLog.Default.WriteLineAndConsole("Marker Ammo tracer: secure network handler registered; server=" + _isServer);
+            MyLog.Default.WriteLineAndConsole(
+                "Marker Ammo tracer: secure network handler registered; server=" + _isServer +
+                "; enabled=" + (_settings != null && _settings.TracerEnabled) +
+                "; durationSeconds=" + (_settings == null ? 0f : _settings.TracerDurationSeconds) +
+                "; thickness=" + (_settings == null ? 0f : _settings.TracerThickness));
         }
 
         public static void AddAndBroadcast(MyProjectileInfo projectile, Vector3D end, Color color)
         {
-            if (!_isServer || MyAPIGateway.Multiplayer == null)
+            if (!_isServer || MyAPIGateway.Multiplayer == null || _settings == null || !_settings.TracerEnabled)
                 return;
 
             string startSource;
             var start = GetWeaponStart(projectile, out startSource);
+            var durationFrames = (int)Math.Round(_settings.TracerDurationSeconds * 60f);
             var line = new TracerLine
             {
                 Start = start,
                 End = end,
                 Color = color.ToVector4(),
-                FramesRemaining = VisibleFrames
+                Thickness = _settings.TracerThickness,
+                FramesRemaining = durationFrames
             };
 
             // A listen-server host also needs a local render; dedicated servers do not render.
@@ -82,7 +89,9 @@ namespace Jcraft97.MarkerAmmo
                 Red = (byte)(line.Color.X * 255f),
                 Green = (byte)(line.Color.Y * 255f),
                 Blue = (byte)(line.Color.Z * 255f),
-                Alpha = (byte)(line.Color.W * 255f)
+                Alpha = (byte)(line.Color.W * 255f),
+                DurationFrames = durationFrames,
+                Thickness = line.Thickness
             });
             Players.Clear();
             MyAPIGateway.Multiplayer.Players.GetPlayers(Players);
@@ -135,7 +144,7 @@ namespace Jcraft97.MarkerAmmo
                         line.End,
                         MyStringId.GetOrCompute("WeaponLaser"),
                         ref color,
-                        Thickness,
+                        line.Thickness,
                         MyBillboard.BlendTypeEnum.Standard);
 
                     if (!_drawLogged)
@@ -163,6 +172,7 @@ namespace Jcraft97.MarkerAmmo
 
             _handlerRegistered = false;
             _isServer = false;
+            _settings = null;
             _drawLogged = false;
             _drawErrorLogged = false;
             ActiveLines.Clear();
@@ -193,6 +203,10 @@ namespace Jcraft97.MarkerAmmo
                 return;
 
             var color = new Vector4(packet.Red / 255f, packet.Green / 255f, packet.Blue / 255f, packet.Alpha / 255f);
+            if (packet.DurationFrames <= 0 || packet.DurationFrames > 3600 ||
+                float.IsNaN(packet.Thickness) || float.IsInfinity(packet.Thickness) ||
+                packet.Thickness <= 0f || packet.Thickness > 1f)
+                return;
             MyLog.Default.WriteLineAndConsole(
                 "Marker Ammo tracer: received server line; sender=" + senderSteamId + "; origin=" + start + "; hit=" + end);
 
@@ -202,7 +216,8 @@ namespace Jcraft97.MarkerAmmo
                 Start = start,
                 End = end,
                 Color = color,
-                FramesRemaining = VisibleFrames
+                Thickness = packet.Thickness,
+                FramesRemaining = packet.DurationFrames
             }));
         }
 
@@ -269,5 +284,7 @@ namespace Jcraft97.MarkerAmmo
         [ProtoMember(8)] public byte Green;
         [ProtoMember(9)] public byte Blue;
         [ProtoMember(10)] public byte Alpha;
+        [ProtoMember(11)] public int DurationFrames;
+        [ProtoMember(12)] public float Thickness;
     }
 }
