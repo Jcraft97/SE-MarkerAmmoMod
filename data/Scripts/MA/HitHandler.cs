@@ -98,7 +98,7 @@ namespace Jcraft97.MarkerAmmo
 
         public override MyObjectBuilder_SessionComponent GetObjectBuilder()
         // HACK: Highlights are saved to Sandbox.sbc. Temporarily remove them while
-        // the object builder is created, then restore them on the next game thread tick.
+        // the game is saving, then restore them on the next game thread tick.
         {
             if (_settings == null || _colorPicker == null)
                 return null;

@@ -26,14 +26,14 @@ namespace Jcraft97.MarkerAmmo
             new ColorOption(new Color(0, 0, 255, 0.05f))// Blue
         };
 
-        private const float PanelPositionLeft = 0.84f;
-        private const float PanelPositionTop = 0.852f;
-        private const float PanelWidth = 0.085f;
-        private const float PanelHeight = 0.020f;
+        private const float PanelPositionLeft = 0.75f;
+        private const float PanelPositionTop = 0.832f;
+        private const float BackGroundWidth = 0.085f;
+        private const float BackGroundHeight = 0.020f;
         private const float SwatchWidth = 0.012f;
         private const float SwatchHeight = 0.012f;
         private const float SwatchGap = 0.004f;
-        private const float SelectionPadding = 0.001f;
+        private const float SelectorPadding = 0.001f;
 
         private VRage.ModAPI.IMyEntity _equippedTool;
         private bool _isPistolEquipped;
@@ -92,30 +92,30 @@ namespace Jcraft97.MarkerAmmo
 
             var square = MyStringId.GetOrCompute("Square");
             //background box
-            MyScreenSpaceSprite.Draw(square, new Vector2(PanelPositionLeft, PanelPositionTop), new Vector2(PanelWidth, PanelHeight),
-            backgroundColor, MyGuiDrawAlignEnum.HORISONTAL_RIGHT_AND_VERTICAL_BOTTOM, layer: MyScreenSpaceLayer.BelowHud);
+            MyScreenSpaceSprite.Draw(square, new Vector2(PanelPositionLeft, PanelPositionTop), new Vector2(BackGroundWidth, BackGroundHeight),
+                backgroundColor, layer: MyScreenSpaceLayer.BelowHud);
 
 
             float rowWidth = ColorOptions.Length * SwatchWidth + (ColorOptions.Length - 1) * SwatchGap;
-            float rowLeft = PanelPositionLeft - PanelWidth + (PanelWidth - rowWidth) / 2f;
-            float rowTop = PanelPositionTop - PanelHeight + (PanelHeight - SwatchHeight) / 2f;
+            float rowLeft = PanelPositionLeft + (BackGroundWidth - rowWidth) / 2f;
+            float SwatchTop = PanelPositionTop + (BackGroundHeight - SwatchHeight) / 2f;
 
             for (int i = 0; i < ColorOptions.Length; i++)
             {
-                float swatchLeft = rowLeft + i * (SwatchWidth + SwatchGap);
+                float SwatchLeft = rowLeft + i * (SwatchWidth + SwatchGap);
 
                 //set the alpha color for ui
                 Color swatchColor = ColorOptions[i].Color;
                 swatchColor.A = 255;
 
                 //All the color boxes
-                MyScreenSpaceSprite.Draw(square, new Vector2(swatchLeft, rowTop), new Vector2(SwatchWidth, SwatchHeight), swatchColor,
-                MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.AboveHud);// This needs to stay as AboveHud
+                MyScreenSpaceSprite.Draw(square, new Vector2(SwatchLeft, SwatchTop), new Vector2(SwatchWidth, SwatchHeight), swatchColor,
+                    layer: MyScreenSpaceLayer.AboveHud);// This needs to stay as AboveHud
 
                 if (i == _selection)
                 {   //Selecter box
-                    MyScreenSpaceSprite.Draw(square, new Vector2(swatchLeft - SelectionPadding, rowTop - SelectionPadding), new Vector2(SwatchWidth + SelectionPadding * 2f, SwatchHeight + SelectionPadding * 2f),
-                    new Color(150, 150, 150, 255), MyGuiDrawAlignEnum.HORISONTAL_LEFT_AND_VERTICAL_TOP, layer: MyScreenSpaceLayer.BelowHud);
+                    MyScreenSpaceSprite.Draw(square, new Vector2(SwatchLeft - SelectorPadding, SwatchTop - SelectorPadding), new Vector2(SwatchWidth + SelectorPadding * 2f, SwatchHeight + SelectorPadding * 2f),
+                        new Color(150, 150, 150, 255), layer: MyScreenSpaceLayer.BelowHud);
                 }
 
             }
