@@ -3,7 +3,7 @@ using Sandbox.ModAPI;
 
 namespace Jcraft97.MarkerAmmo
 {
-    public class Write
+    public class MarkerAmmoWrite
     {
         public static MarkerAmmoSettings Load()
         {
@@ -11,8 +11,6 @@ namespace Jcraft97.MarkerAmmo
             if (s == null)
                 s = new MarkerAmmoSettings();
 
-            if (string.IsNullOrWhiteSpace(s.AmmoSubtype))
-                s.AmmoSubtype = "MA_MarkerAmmo";
             if (s.HighlightDurationSeconds <= 0)
                 s.HighlightDurationSeconds = 60;
             if (s.HighlightPulseTimeInFrames < 0)

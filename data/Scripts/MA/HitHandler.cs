@@ -9,9 +9,8 @@ using VRage.Utils;
 
 namespace Jcraft97.MarkerAmmo
 {
-    public class MarkerAmmoSettings
+    public class MarkerAmmoSettings // Everything put here will go to the config file
     {
-        public string AmmoSubtype { get; set; } = "MA_MarkerAmmo";
         public int HighlightDurationSeconds { get; set; } = 60;// 60 should be default
         public int HighlightPulseTimeInFrames { get; set; } = 0;
         public int HighlightThickness { get; set; } = 10;// Needs to stay at 10
@@ -24,6 +23,7 @@ namespace Jcraft97.MarkerAmmo
     [MySessionComponentDescriptor(MyUpdateOrder.AfterSimulation, -5000)]
     public sealed class MarkerAmmoHitHandler : MySessionComponentBase
     {
+        public static MarkerAmmoHitHandler Instance; // the only way to access session comp from other classes and the only accepted static field.
         private static readonly List<IMyPlayer> TmpPlayers = new List<IMyPlayer>();
 
         private sealed class HighlightTimer
@@ -38,10 +38,11 @@ namespace Jcraft97.MarkerAmmo
         private IMyProjectiles _projectiles;
         private MarkerAmmoColorPicker _colorPicker;
         private MarkerAmmoSettings _settings;
+        private readonly string AmmoSubtype = "MA_MarkerAmmo";
 
-        public override void BeforeStart()
+        public override void BeforeStart()// executed before the world starts updating
         {
-            _settings = Write.Load();
+            _settings = MarkerAmmoWrite.Load();
             _colorPicker = new MarkerAmmoColorPicker();
             MarkerAmmoTracer.Load(_settings);
 
@@ -60,22 +61,36 @@ namespace Jcraft97.MarkerAmmo
         }
 
         protected override void UnloadData()
-        {
-            if (_settings != null)
-                Write.Save(_settings);
-
-            MarkerAmmoTracer.Unload();
-
-            if (_projectiles != null)
+        {            
+            // HIGHLY recommended to always catch errors here because the game will catch them anyway
+            //  and consequently will prevent other mods' UnloadData() from triggering when that happens.
+            try
             {
-                _projectiles.RemoveOnHitInterceptor(_projectileHitInterceptor);
-                _projectiles = null;
-            }
+                // executed when world is exited to unregister events and stuff.
+                if (_settings != null)
+                MarkerAmmoWrite.Save(_settings);
 
-            ClearTrackedHighlights();
+                MarkerAmmoTracer.Unload();
+
+                if (_projectiles != null)
+                {
+                    _projectiles.RemoveOnHitInterceptor(_projectileHitInterceptor);
+                    _projectiles = null;
+                }
+
+                ClearTrackedHighlights();
+            }
+            catch(Exception e)
+            {
+                MyLog.Default.Error(e.ToString());
+            }
+            finally
+            {
+                Instance = null; // important for avoiding this instance and all its references to remain allocated in memory
+            }
         }
 
-        public override void UpdateAfterSimulation()
+        public override void UpdateAfterSimulation()// executed every tick, 60 times a second, after physics simulation and only if game is not paused.
         {
             _colorPicker.Update();
             MarkerAmmoTracer.Update();
@@ -137,7 +152,7 @@ namespace Jcraft97.MarkerAmmo
         private void OnProjectileHit(ref MyProjectileInfo projectile, ref MyProjectileHitInfo hitInfo)
         {
             if (projectile.ProjectileAmmoDefinition == null ||
-                !string.Equals(projectile.ProjectileAmmoDefinition.Id.SubtypeName.ToString(), _settings.AmmoSubtype, StringComparison.Ordinal))
+                !string.Equals(projectile.ProjectileAmmoDefinition.Id.SubtypeName.ToString(), AmmoSubtype, StringComparison.Ordinal))
                 return;
 
             var character = hitInfo.HitEntity as IMyCharacter;
