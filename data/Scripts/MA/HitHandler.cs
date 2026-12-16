@@ -160,6 +160,7 @@ namespace Jcraft97.MarkerAmmo
                 return;
 
             MarkerAmmoTracer.AddAndBroadcast(projectile, hitInfo.HitPosition, _colorPicker.SelectedColor);
+            SetHighlightForAllExceptBots(character.Name, false, -1);// clear any highlights the player has so they dont stack
             _highlightedEntityTimers[character.Name] = new HighlightTimer
             {
                 FramesRemaining = _settings.HighlightDurationSeconds * 60,
