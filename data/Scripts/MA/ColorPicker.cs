@@ -95,7 +95,7 @@ namespace Jcraft97.MarkerAmmo
 
             //background box
             var BOX2 = new Rectangle(PanelPositionLeft, PanelPositionTop, BackGroundWidth, BackGroundHeight);
-            
+
             MyScreenSpaceSprite.DrawPixels(square, BOX2, null, backgroundColor, layer: MyScreenSpaceLayer.BelowHud);
 
             int rowWidth = ColorOptions.Length * SwatchWidth + (ColorOptions.Length - 1) * SwatchGap;
@@ -117,7 +117,7 @@ namespace Jcraft97.MarkerAmmo
 
                 if (i == _selection)
                 {   //Selecter box
-                    var BOX3 = new Rectangle(SwatchLeft - SelectorPadding, SwatchTop - SelectorPadding, SwatchWidth + SelectorPadding*2, SwatchHeight + SelectorPadding*2);
+                    var BOX3 = new Rectangle(SwatchLeft - SelectorPadding, SwatchTop - SelectorPadding, SwatchWidth + SelectorPadding * 2, SwatchHeight + SelectorPadding * 2);
 
                     MyScreenSpaceSprite.DrawPixels(square, BOX3, null, new Color(150, 150, 150, 255), layer: MyScreenSpaceLayer.BelowHud);
                 }

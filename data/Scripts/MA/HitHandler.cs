@@ -14,7 +14,7 @@ namespace Jcraft97.MarkerAmmo
         public string AmmoSubtype { get; set; } = "MA_MarkerAmmo";
         public int HighlightDurationSeconds { get; set; } = 60;// 60 should be default
         public int HighlightPulseTimeInFrames { get; set; } = 0;
-        public int HighlightThickness { get; set; } = 1;
+        public int HighlightThickness { get; set; } = 10;// Needs to stay at 10
         public bool TracerEnabled { get; set; } = true;
         public float TracerDurationSeconds { get; set; } = 2.0f;
         public float TracerThickness { get; set; } = 0.025f;
@@ -144,12 +144,11 @@ namespace Jcraft97.MarkerAmmo
             if (character == null)
                 return;
 
-            var color = _colorPicker.SelectedColor;
-            MarkerAmmoTracer.AddAndBroadcast(projectile, hitInfo.HitPosition, color);
+            MarkerAmmoTracer.AddAndBroadcast(projectile, hitInfo.HitPosition, _colorPicker.SelectedColor);
             _highlightedEntityTimers[character.Name] = new HighlightTimer
             {
                 FramesRemaining = _settings.HighlightDurationSeconds * 60,
-                SavedColor = color
+                SavedColor = _colorPicker.SelectedColor
             };
             SetHighlightForAllExceptBots(character.Name, true, _settings.HighlightThickness, _settings.HighlightPulseTimeInFrames, _colorPicker.SelectedColor);
             MyLog.Default.WriteLineAndConsole(">>>MarkerAmmo: Highlight set for " + character.Name);
